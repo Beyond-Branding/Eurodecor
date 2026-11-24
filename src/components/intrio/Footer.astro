@@ -134,14 +134,14 @@
                     />
                 </div>
 
-              <div class="contact-item">
-    <div class="op-5 fs-15">Email</div>
-    <h3>
-        <a href="mailto:info@drashtisurfaces.com">
-            info@drashtisurfaces.com
-        </a>
-    </h3>
-</div>
+                <div class="contact-item">
+                    <div class="op-5 fs-15">Email</div>
+                    <h3>
+                        <a href="mailto:info@drashtisurfaces.com">
+                            info@drashtisurfaces.com
+                        </a>
+                    </h3>
+                </div>
 
                 <div class="contact-item">
 
@@ -152,7 +152,6 @@
                         <a href="tel:+918655650601">  86556 50601</a>
                     </h3>
 
-                   
                 </div>
 
                 <div class="contact-item">
@@ -179,7 +178,7 @@
             <div class="copyright-text">
                 © 2026 Drashti Surfaces
                 <span>|</span>
-                Designed & Developed by Beyond Brandingg
+                Designed &amp; Developed by Beyond Brandingg
             </div>
 
         </div>
@@ -191,14 +190,15 @@
 
 <style>
 
+
 /* ==========================================
    FOOTER BASE
 ========================================== */
 
 .custom-footer {
     width: 100%;
-    background: #F0EBE5 !important;
-    color: #242323 !important;
+    background: #33231B !important;
+    color: #F0EBE5 !important;
     overflow: hidden;
     position: relative;
 }
@@ -236,7 +236,7 @@
 ========================================== */
 
 .custom-footer .footer-column h2 {
-    color: #242323 !important;
+    color: #F0EBE5 !important;
 
     font-size: 23px;
     line-height: 1.3;
@@ -268,7 +268,12 @@
     margin-top: 5px;
     margin-bottom: 65px;
 }
-/* SOCIAL ICONS CONTAINER */
+
+
+/* ==========================================
+   SOCIAL MEDIA ICONS
+========================================== */
+
 .custom-footer .footer-social {
     display: flex;
     flex-direction: row;
@@ -277,65 +282,75 @@
     flex-wrap: wrap;
 }
 
-/* SOCIAL ICONS */
 .custom-footer .footer-social a {
     width: 42px !important;
     height: 42px !important;
     min-width: 42px;
+
     display: inline-flex !important;
     align-items: center;
     justify-content: center;
 
     padding: 0 !important;
     margin: 0;
+
     box-sizing: border-box;
 
-    border: 1px solid #895633 !important;
+    background: #FFFFFF !important;
+    border: 1px solid #FFFFFF !important;
     border-radius: 50% !important;
 
-    background: transparent !important;
-    color: #895633 !important;
+    color: #33231B !important;
+
+    text-decoration: none !important;
+    font-size: 16px;
 
     overflow: hidden !important;
     position: relative;
     isolation: isolate;
 
-    text-decoration: none !important;
-    font-size: 16px;
-
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    transition: none !important;
+    transform: none !important;
+    box-shadow: none !important;
 }
 
-/* REMOVE THEME HOVER OVERLAYS */
+/* REMOVE ALL THEME HOVER OVERLAYS */
+
 .custom-footer .footer-social a::before,
 .custom-footer .footer-social a::after {
     display: none !important;
     content: none !important;
 }
 
-/* ICON */
+/* ICON COLOUR */
+
 .custom-footer .footer-social a i {
-    color: #895633 !important;
+    color: #33231B !important;
     background: transparent !important;
-    transition: none;
+    transition: none !important;
 }
 
-/* BROWN CIRCULAR HOVER */
+/* NO HOVER EFFECT */
+
 .custom-footer .footer-social a:hover,
-.custom-footer .footer-social a:focus {
-    background-color: #895633 !important;
-    border: 1px solid #895633 !important;
+.custom-footer .footer-social a:focus,
+.custom-footer .footer-social a:active {
+    background: #FFFFFF !important;
+    border: 1px solid #FFFFFF !important;
     border-radius: 50% !important;
-    transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(137, 86, 50, 0.2);
+
+    color: #33231B !important;
+
+    transform: none !important;
+    box-shadow: none !important;
+    outline: none !important;
 }
 
-/* ICON TURNS CREAM ON BROWN HOVER */
 .custom-footer .footer-social a:hover i,
-.custom-footer .footer-social a:focus i {
-    color: #F0EBE5 !important;
+.custom-footer .footer-social a:focus i,
+.custom-footer .footer-social a:active i {
+    color: #33231B !important;
 }
-
 
 
 /* ==========================================
@@ -357,7 +372,7 @@
 .custom-footer .footer-links-list a {
     display: inline-block;
 
-    color: #242323 !important;
+    color: #F0EBE5 !important;
 
     font-size: 16px;
     line-height: 1.5;
@@ -368,7 +383,7 @@
 }
 
 .custom-footer .footer-links-list a:hover {
-    color: #895633 !important;
+    color: #FFFFFF !important;
     padding-left: 4px;
 }
 
@@ -382,7 +397,7 @@
     align-items: center;
     gap: 12px;
 
-    color: #242323 !important;
+    color: #F0EBE5 !important;
 
     font-size: 16px;
     line-height: 1.5;
@@ -394,14 +409,14 @@
 
 .custom-footer .catalogue-list i {
     font-size: 14px;
-    color: #242323 !important;
+    color: #F0EBE5 !important;
 
     transition: all 0.3s ease;
 }
 
 .custom-footer .catalogue-list a:hover,
 .custom-footer .catalogue-list a:hover i {
-    color: #895633 !important;
+    color: #FFFFFF !important;
 }
 
 .custom-footer .catalogue-list a:hover i {
@@ -428,7 +443,7 @@
 .custom-footer .footer-contact-heading img {
     width: 35px;
     height: auto;
-    opacity: 0.7;
+    opacity: 0.85;
 }
 
 
@@ -441,16 +456,16 @@
 }
 
 .custom-footer .contact-item .op-5 {
-    color: #242323 !important;
+    color: #F0EBE5 !important;
 
     font-size: 13px;
     margin-bottom: 10px;
 
-    opacity: 0.6;
+    opacity: 0.75;
 }
 
 .custom-footer .contact-item h3 {
-    color: #242323 !important;
+    color: #F0EBE5 !important;
 
     font-size: 16px;
     line-height: 1.6;
@@ -462,7 +477,7 @@
 }
 
 .custom-footer .contact-item h3 a {
-    color: #242323 !important;
+    color: #F0EBE5 !important;
 
     text-decoration: none;
 
@@ -470,17 +485,7 @@
 }
 
 .custom-footer .contact-item h3 a:hover {
-    color: #895633 !important;
-}
-
-.contact-item h3 a {
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
-
-.contact-item h3 a:hover {
-    color: #895633;
+    color: #FFFFFF !important;
 }
 
 
@@ -497,9 +502,9 @@
     margin-top: 18px;
     padding: 11px 24px;
 
-    border: 1px solid #242323;
+    border: 1px solid #F0EBE5;
 
-    color: #242323 !important;
+    color: #F0EBE5 !important;
 
     text-decoration: none;
 
@@ -510,9 +515,9 @@
 }
 
 .custom-footer .footer-call-btn:hover {
-    background: #895633 !important;
-    border-color: #895633 !important;
-    color: #fff !important;
+    background: #FFFFFF !important;
+    border-color: #FFFFFF !important;
+    color: #33231B !important;
 }
 
 
@@ -523,9 +528,9 @@
 .custom-footer .subfooter {
     width: 100%;
 
-    background: #F0EBE5 !important;
+    background: #33231B !important;
 
-    border-top: 1px solid rgba(36, 35, 35, 0.25);
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
 
     padding: 23px 0;
 }
@@ -533,7 +538,7 @@
 .custom-footer .copyright-text {
     text-align: center;
 
-    color: #242323 !important;
+    color: #FFFFFF !important;
 
     font-size: 15px;
     line-height: 1.6;
@@ -542,7 +547,7 @@
 
 .custom-footer .copyright-text span {
     padding: 0 10px;
-    color: #895633;
+    color: #FFFFFF !important;
 }
 
 
@@ -625,8 +630,9 @@
     }
 
     .custom-footer .footer-social a {
-        width: 36px;
-        height: 36px;
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px;
         font-size: 14px;
     }
 
@@ -675,5 +681,6 @@
     }
 
 }
+
 
 </style>
