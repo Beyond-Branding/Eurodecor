@@ -1,6 +1,9 @@
 # build output
 dist/
 
+# PDF.js support files copied from the installed package during Astro startup.
+public/pdfjs/
+
 # generated types
 .astro/
 
