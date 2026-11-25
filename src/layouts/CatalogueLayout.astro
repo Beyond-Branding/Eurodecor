@@ -1,0 +1,105 @@
+---
+import Header from '../components/intrio/Header.astro';
+import SitePanel from '../components/intrio/SitePanel.astro';
+import 'pdfjs-dist/web/pdf_viewer.css';
+
+interface Props {
+  title: string;
+  pdf: string;
+}
+const { title, pdf } = Astro.props;
+const pdfUrl = encodeURI(`/catalouges/${pdf}`);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={`Browse the ${title} catalogue from Drashti Surfaces.`} />
+    <title>{title} Catalogue | Drashti Surfaces</title>
+    <link rel="icon" href="/images/logo1.png" type="image/png" />
+    <link rel="stylesheet" href="/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/plugins.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/coloring.css" />
+    <link rel="stylesheet" href="/css/colors/scheme-01.css" />
+    <link rel="stylesheet" href="/css/site-fixes.css" />
+  </head>
+  <body class="catalogue-page">
+    <div id="catalogue-scroll" tabindex="0" aria-label={`${title} catalogue`}>
+      <Header />
+      <main>
+        <div class="catalogue-tools">
+          <h1>{title}</h1>
+          <a href={pdfUrl} target="_blank" rel="noopener">Open PDF <span aria-hidden="true">↗</span></a>
+          <a href={pdfUrl} download>Download PDF</a>
+        </div>
+        <p id="catalogue-status" role="status">Loading catalogue…</p>
+        <noscript><p class="catalogue-notice">Enable JavaScript to read here, or <a href={pdfUrl}>open the PDF</a>.</p></noscript>
+        <div id="catalogue-viewer" class="pdfViewer" data-pdf={pdfUrl}></div>
+      </main>
+    </div>
+    <SitePanel />
+    <script is:inline src="/js/vendors.js"></script>
+    <script is:inline src="/js/designesia.js"></script>
+    <script is:inline src="/js/site.js"></script>
+    <script src="../scripts/catalogue-viewer.ts"></script>
+  </body>
+</html>
+
+<style is:global>
+  html:has(.catalogue-page), body.catalogue-page {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #303030;
+  }
+  #catalogue-scroll {
+    position: absolute;
+    inset: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  /* Keep the site header in the same scroll area as the PDF pages. */
+  body.catalogue-page header {
+    position: relative !important;
+    top: auto !important;
+    transform: none !important;
+    background: var(--bg-dark-1, #181818) !important;
+  }
+  .catalogue-tools {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    padding: 12px 20px;
+    background: #242424;
+    color: #fff;
+  }
+  .catalogue-tools h1 {
+    flex: 1 1 220px;
+    margin: 0;
+    color: inherit;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  .catalogue-tools a, .catalogue-notice a {
+    color: #fff;
+    text-decoration: underline;
+    font-size: 14px;
+  }
+  #catalogue-status, .catalogue-notice {
+    margin: 0;
+    padding: 20px;
+    color: #fff;
+  }
+  #catalogue-viewer {
+    padding: 0;
+    min-height: 100vh;
+  }
+  #catalogue-viewer .page {
+    border: 0;
+    margin: 0 auto 8px;
+  }
+  #catalogue-viewer .page a { transition: none; }
+</style>

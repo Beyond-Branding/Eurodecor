@@ -1,0 +1,2 @@
+# Catalogues must remain binary; never apply text line-ending conversions.
+*.pdf binary

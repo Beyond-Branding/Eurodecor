@@ -1,0 +1,34 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Keep the site's existing .html output while serving clean catalogue URLs.
+[[redirects]]
+  from = "/category/euro-veneers"
+  to = "/category/euro-veneers.html"
+  status = 200
+
+[[redirects]]
+  from = "/category/canvas-collection-by-euro-veneers"
+  to = "/category/canvas-collection-by-euro-veneers.html"
+  status = 200
+
+[[redirects]]
+  from = "/category/euro-mica"
+  to = "/category/euro-mica.html"
+  status = 200
+
+[[redirects]]
+  from = "/category/zero-by-euro"
+  to = "/category/zero-by-euro.html"
+  status = 200
+
+[[redirects]]
+  from = "/category/ess-by-euro"
+  to = "/category/ess-by-euro.html"
+  status = 200
+
+[[redirects]]
+  from = "/category/pro-plus-by-euro-mica"
+  to = "/category/pro-plus-by-euro-mica.html"
+  status = 200
