@@ -1,5 +1,7 @@
 import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
+import { category } from "./sanity/category.type";
+import { product } from "./sanity/product.type";
 
 export default defineConfig({
   name: "euro-decor",
@@ -8,6 +10,6 @@ export default defineConfig({
   dataset: "production",
   plugins: [structureTool()],
   schema: {
-    types: [],
+    types: [category, product],
   },
 });

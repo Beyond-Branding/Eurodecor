@@ -8,6 +8,10 @@ import { fileURLToPath } from "node:url";
 import sanity from "@sanity/astro";
 import react from "@astrojs/react";
 
+import node from "@astrojs/node";
+
+import netlify from "@astrojs/netlify";
+
 const require = createRequire(import.meta.url);
 
 // https://astro.build/config
@@ -38,6 +42,9 @@ export default defineConfig({
     }),
     react(),
   ],
+
   // Preserve the original flat *.html URLs in the production output.
   build: { format: "file" },
+  output: "server",
+  adapter: netlify(),
 });
