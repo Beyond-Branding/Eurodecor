@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { sanityClient } from "../lib/sanity";
+
+export const prerender = false;
+
+const { productId } = Astro.params;
+
+const product = await sanityClient.fetch(
+  `*[_type == "product" && productId == $productId][0] {
+    _id,
+    productId,
+    name,
+    category-> {
+      name,
+      slug
+    },
+    "images": images[].asset->url
+  }`,
+  { productId },
+);
+
+if (!product) {
+  return new Response(null, {
+    status: 404,
+  });
+}
+---
+
+<Layout headerVariant="about">
+  <div style="width: 100%; height: fit-content;">
+    {product?.images?.map((url: string) => (
+      <img src={url} />
+    ))}
+  </div>
+</Layout>
