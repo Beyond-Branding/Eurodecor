@@ -13,7 +13,20 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/react": "^7.1.9",
+    "@sanity/astro": "^4.1.1",
+    "@sanity/client": "^8.17.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "astro": "^7.4.5",
-    "pdfjs-dist": "^6.5.438"
+    "pdfjs-dist": "^6.5.438",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-is": "^19.3.1",
+    "sanity": "^6.25.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11"
   }
 }
