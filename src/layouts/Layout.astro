@@ -1,4 +1,5 @@
 ---
+import WhatsAppChat from '../components/intrio/WhatsAppChat.astro';
 import Header from '../components/intrio/Header.astro';
 import Footer from '../components/intrio/Footer.astro';
 import SitePanel from '../components/intrio/SitePanel.astro';
@@ -32,6 +33,7 @@ const { headerVariant = 'index', slider = false } = Astro.props;
       <slot />
     </main>
     <SitePanel />
+    <WhatsAppChat />
     <Footer />
     <script is:inline src="/js/vendors.js"></script>
     <script is:inline src="/js/designesia.js"></script>

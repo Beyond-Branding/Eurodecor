@@ -1,0 +1,56 @@
+<div class="wa-widget">
+  <div id="wa-panel" class="wa-panel" role="dialog" aria-labelledby="wa-title" hidden>
+    <div class="wa-heading">
+      <img src="/images/logo1.png" alt="Drashti Surfaces" width="44" height="44" />
+      <div><strong id="wa-title">Drashti Surfaces</strong><span>WhatsApp enquiries</span></div>
+      <button type="button" class="wa-close" aria-label="Close WhatsApp chat">×</button>
+    </div>
+    <div class="wa-conversation"><div class="wa-message"><strong>Hello! 👋</strong><p>I’m the Drashti Surfaces chat assistant. Looking for catalogues, samples or product information?</p><p>Continue on WhatsApp to chat with our team.</p></div></div>
+    <a class="wa-compose" href="https://wa.me/918655650601?text=Hello%20Drashti%20Surfaces%2C%20I%20would%20like%20to%20know%20more%20about%20your%20products." target="_blank" rel="noopener noreferrer"><span>Type a message on WhatsApp</span><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></a>
+    <p class="wa-note">Opens WhatsApp. Your message is sent only when you send it there.</p>
+  </div>
+  <a class="wa-launcher" href="https://wa.me/918655650601" target="_blank" rel="noopener noreferrer" aria-label="Open WhatsApp chat" aria-controls="wa-panel" aria-expanded="false"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></a>
+</div>
+<script>
+  const launcher = document.querySelector<HTMLAnchorElement>('.wa-launcher');
+  const panel = document.querySelector<HTMLDivElement>('#wa-panel');
+  const close = document.querySelector<HTMLButtonElement>('.wa-close');
+  if (launcher && panel && close) {
+    const setOpen = (open: boolean) => {
+      panel.hidden = !open;
+      launcher.setAttribute('aria-expanded', String(open));
+      launcher.setAttribute('aria-label', open ? 'Close WhatsApp chat' : 'Open WhatsApp chat');
+      if (open) close.focus(); else launcher.focus();
+    };
+    launcher.addEventListener('click', event => { event.preventDefault(); setOpen(panel.hidden); });
+    close.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && !panel.hidden) setOpen(false); });
+    document.addEventListener('click', event => {
+      if (!panel.hidden && event.target instanceof Node && !panel.contains(event.target) && !launcher.contains(event.target)) setOpen(false);
+    });
+  }
+</script>
+<style>
+  :global(#back-to-top.show) {bottom:108px;right:34px;}
+  .wa-widget { position:fixed; right:24px; bottom:max(24px,env(safe-area-inset-bottom)); z-index:10000; font-family:Arial,sans-serif; }
+  .wa-launcher { display:flex; align-items:center; justify-content:center; width:62px; height:62px; border-radius:50%; background:#25d366; color:#fff!important; font-size:34px; text-decoration:none; box-shadow:0 5px 20px #0003; position:relative; }
+  .wa-launcher::before { content:''; position:absolute; inset:0; border:2px solid #25d366; border-radius:50%; animation:wa-pulse 2.4s ease-out infinite; pointer-events:none; }
+  .wa-launcher[aria-expanded="true"]::before { animation:none; }
+  @keyframes wa-pulse { 0% {transform:scale(1);opacity:.55;} 100% {transform:scale(1.55);opacity:0;} }
+  .wa-panel { position:absolute; right:0; bottom:78px; width:min(350px,calc(100vw - 32px)); border-radius:16px; overflow:hidden; box-shadow:0 12px 48px #0004; background:#fff; color:#33231b; max-height:calc(100dvh - 120px); overflow-y:auto; }
+  .wa-panel[hidden] {display:none!important;}
+  .wa-heading {display:flex; align-items:center; gap:12px; padding:18px; background:#075e54; color:#fff;}
+  .wa-heading img {object-fit:contain; background:white; padding:3px; border-radius:50%; flex-shrink:0;}
+  .wa-heading strong {font-size:16px;display:block;}
+  .wa-heading span {display:block;font-size:12px;opacity:.85;}
+  .wa-close {margin-left:auto; border:0;background:transparent;color:white;font-size:28px;padding:4px 8px;cursor:pointer;}
+  .wa-conversation {padding:24px 18px;background:#efeae2;}
+  .wa-message {background:#fff;padding:16px;border-radius:0 12px 12px;box-shadow:0 1px 3px #0001;font-size:14px;line-height:1.6;}
+  .wa-message p {margin:8px 0 0;}
+  .wa-compose {display:flex;align-items:center;gap:12px;justify-content:space-between;margin:16px;padding:14px;border-radius:24px;background:#f1f4f2;color:#34564a;font-size:13px;text-decoration:none;}
+  .wa-compose:hover {background:#e2f5e9;color:#075e54;}
+  .wa-note {padding:0 20px 16px;margin:0;font-size:11px;line-height:1.5;color:#6b716d;}
+  .wa-widget :focus-visible {outline:3px solid #805231;outline-offset:3px;}
+  @media(max-width:600px) {.wa-widget{right:16px;bottom:max(18px,env(safe-area-inset-bottom));}.wa-launcher{width:56px;height:56px;font-size:31px;}}
+  @media(prefers-reduced-motion:reduce) {.wa-launcher::before{animation:none;}}
+</style>
