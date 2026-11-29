@@ -1,11 +1,10 @@
-
 ---
 interface Props {
   variant?: string;
 }
 ---
 
-<header class="transparent">
+<header class="transparent fixed-brand-header">
   <div class="container">
     <div class="row">
       <div class="col-md-12">
@@ -61,68 +60,68 @@ interface Props {
                 <a class="menu-item" href="#">Catalogue</a>
 
                 <ul>
-                 <li>
-    <a href="/category/euro-veneers">
-        <i class="fa-solid fa-download"></i>
-        EURO Veneer
-    </a>
-</li>
+                  <li>
+                    <a href="/category/euro-veneers">
+                      <i class="fa-solid fa-download"></i>
+                      EURO Veneer
+                    </a>
+                  </li>
 
-<li>
-    <a href="/category/canvas-collection-by-euro-veneers">
-        <i class="fa-solid fa-download"></i>
-        Canvas Collection by Euro Veneers
-    </a>
-</li>
+                  <li>
+                    <a href="/category/canvas-collection-by-euro-veneers">
+                      <i class="fa-solid fa-download"></i>
+                      Canvas Collection by Euro Veneers
+                    </a>
+                  </li>
 
-<li>
-    <a href="#">
-        <i class="fa-solid fa-download"></i>
-        EURO Marquetry
-    </a>
-</li>
+                  <li>
+                    <a href="#">
+                      <i class="fa-solid fa-download"></i>
+                      EURO Marquetry
+                    </a>
+                  </li>
 
-<li>
-    <a href="/category/zero-by-euro">
-        <i class="fa-solid fa-download"></i>
-        ZERO by Euro
-    </a>
-</li>
+                  <li>
+                    <a href="/category/zero-by-euro">
+                      <i class="fa-solid fa-download"></i>
+                      ZERO by Euro
+                    </a>
+                  </li>
 
-<li>
-    <a href="/category/euro-mica">
-        <i class="fa-solid fa-download"></i>
-        EURO Mica
-    </a>
-</li>
+                  <li>
+                    <a href="/category/euro-mica">
+                      <i class="fa-solid fa-download"></i>
+                      EURO Mica
+                    </a>
+                  </li>
 
-<li>
-    <a href="/catalouges/Nexo Folder 2026.pdf">
-        <i class="fa-solid fa-download"></i>
-        NEXO by Euro
-    </a>
-</li>
+                  <li>
+                    <a href="/catalouges/Nexo Folder 2026.pdf">
+                      <i class="fa-solid fa-download"></i>
+                      NEXO by Euro
+                    </a>
+                  </li>
 
-<li>
-    <a href="/category/ess-by-euro">
-        <i class="fa-solid fa-download"></i>
-        ESS
-    </a>
-</li>
+                  <li>
+                    <a href="/category/ess-by-euro">
+                      <i class="fa-solid fa-download"></i>
+                      ESS
+                    </a>
+                  </li>
 
-<li>
-    <a href="/category/pro-plus-by-euro-mica">
-        <i class="fa-solid fa-download"></i>
-        PRO Plus
-    </a>
-</li>
+                  <li>
+                    <a href="/category/pro-plus-by-euro-mica">
+                      <i class="fa-solid fa-download"></i>
+                      PRO Plus
+                    </a>
+                  </li>
 
-<li>
-    <a href="/catalouges/EURO Diet Folder.pdf">
-        <i class="fa-solid fa-download"></i>
-        EURO Diet
-    </a>
-</li>
+                  <li>
+                    <a href="/catalouges/EURO Diet Folder.pdf">
+                      <i class="fa-solid fa-download"></i>
+                      EURO Diet
+                    </a>
+                  </li>
                 </ul>
               </li>
 
@@ -135,7 +134,6 @@ interface Props {
           <!-- Right-side controls -->
           <div class="de-flex-col">
             <div class="menu_side_area">
-
               <!-- Mobile navigation toggle -->
               <span
                 id="menu-btn"
@@ -167,6 +165,49 @@ interface Props {
 </header>
 
 <style>
+  /* Brand font */
+  @font-face {
+    font-family: "Drashti Copperplate";
+    src:
+      local("Copperplate Gothic Bold"),
+      local("CopperplateGothic-Bold");
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  /* Fixed header: transparent at the top */
+  header.fixed-brand-header {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100%;
+    z-index: 2000;
+    margin-top: 0 !important;
+    transform: none !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition:
+      background-color 0.3s ease,
+      box-shadow 0.3s ease !important;
+  }
+
+  /* Brown after scrolling or while the mobile menu is open */
+  header.fixed-brand-header.is-scrolled,
+  header.fixed-brand-header.menu-open {
+    background: #341f16 !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1) !important;
+  }
+
+  /* Allow scrolling inside the expanded mobile menu */
+  header.fixed-brand-header.menu-open {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
   /* Logo and brand name alignment */
   #logo .brand-logo-link {
     display: inline-flex;
@@ -179,15 +220,19 @@ interface Props {
   /* Brand name */
   #logo .brand-name {
     display: inline-block;
+    font-family:
+      "Drashti Copperplate",
+      "Copperplate Gothic Bold",
+      Copperplate,
+      serif;
     font-size: 21px;
     font-weight: 700;
     letter-spacing: 0.4px;
     line-height: 1.2;
     color: #ffffff;
-    transition: color 0.3s ease;
   }
 
-  /* Scrolled header brand color */
+  /* Keep brand text white in every header state */
   header.smaller #logo .brand-name,
   header.header-light #logo .brand-name {
     color: #ffffff;
@@ -233,7 +278,6 @@ interface Props {
 
     #logo .brand-name {
       font-size: 16px;
-      font-weight: 700;
       letter-spacing: 0.2px;
     }
   }
@@ -248,4 +292,26 @@ interface Props {
       gap: 6px;
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    header.fixed-brand-header {
+      transition: none !important;
+    }
+  }
 </style>
+
+<script>
+  const header = document.querySelector(".fixed-brand-header");
+
+  function updateHeaderBackground() {
+    header?.classList.toggle("is-scrolled", window.scrollY > 20);
+  }
+
+  updateHeaderBackground();
+
+  window.addEventListener("scroll", updateHeaderBackground, {
+    passive: true,
+  });
+
+  window.addEventListener("pageshow", updateHeaderBackground);
+</script>

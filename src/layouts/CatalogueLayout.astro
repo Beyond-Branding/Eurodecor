@@ -1,4 +1,5 @@
 ---
+import WhatsAppChat from '../components/intrio/WhatsAppChat.astro';
 import Header from '../components/intrio/Header.astro';
 import SitePanel from '../components/intrio/SitePanel.astro';
 import 'pdfjs-dist/web/pdf_viewer.css';
@@ -40,6 +41,7 @@ const pdfUrl = encodeURI(`/catalouges/${pdf}`);
       </main>
     </div>
     <SitePanel />
+    <WhatsAppChat />
     <script is:inline src="/js/vendors.js"></script>
     <script is:inline src="/js/designesia.js"></script>
     <script is:inline src="/js/site.js"></script>

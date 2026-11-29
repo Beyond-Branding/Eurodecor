@@ -1,0 +1,43 @@
+---
+const groups = [
+  { title: 'Hospitality', icon: 'fa-hotel', brands: [['taj','Taj'],['oberoi','Oberoi Hotels & Resorts'],['marriott','Marriott'],['novotel','Novotel'],['radisson','Radisson'],['ramada','Ramada'],['hyatt','Hyatt'],['hilton','Hilton'],['peninsula','The Peninsula Hotels'],['fairfield','Fairfield by Marriott'],['moxy','Moxy Hotels']] },
+  { title: 'Real Estate & Construction', icon: 'fa-building', brands: [['lodha','Lodha'],['godrej','Godrej'],['rustomjee','Rustomjee'],['kalpataru','Kalpataru'],['shapoorji-pallonji','Shapoorji Pallonji'],['piramal','Piramal Realty'],['larsen-toubro','Larsen & Toubro']] },
+  { title: 'Corporates & Landmarks', icon: 'fa-city', brands: [['reliance','Reliance Industries'],['tata','Tata'],['adani','Adani'],['jio-world','Jio World Convention Centre'],['nmacc','Nita Mukesh Ambani Cultural Centre']] },
+];
+---
+<section class="trusted-section" id="trusted-by" aria-labelledby="trusted-title">
+  <div class="container">
+    <div class="trusted-heading">
+      <div><span class="trusted-eyebrow">Relationships built on trust</span><h2 id="trusted-title">Trusted By Us</h2></div>
+      <p>Leading names in hospitality, real estate and corporate spaces.</p>
+    </div>
+    <div class="trusted-groups">
+      {groups.map(group => (
+        <div class="trusted-group">
+          <h3><i class={`fa-solid ${group.icon}`} aria-hidden="true"></i>{group.title}</h3>
+          <ul class="trusted-logos" aria-label={group.title}>
+            {group.brands.map(([slug,name]) => <li title={name}><img src={`/images/trusted/${slug}.webp`} alt={name} width="276" height="180" loading="lazy" decoding="async" /></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .trusted-section { background:#f7f4ef; border-top:1px solid #ded4c8; border-bottom:1px solid #ded4c8; padding:80px 0; }
+  .trusted-heading { display:flex; justify-content:space-between; align-items:end; gap:32px; margin-bottom:36px; }
+  .trusted-eyebrow { display:block; color:var(--primary-color,#805231); font-size:12px; font-weight:600; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px; }
+  .trusted-heading h2 { margin:0; }
+  .trusted-heading p { max-width:340px; margin:0 0 5px; color:#6b5b4e; }
+  .trusted-groups { display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:24px; align-items:start; }
+  .trusted-group { min-width:0; border:1px solid #e4dbd1; border-radius:12px; overflow:hidden; background:#eee8df; }
+  .trusted-group h3 { display:flex; align-items:center; gap:12px; min-height:78px; margin:0; padding:18px 20px; background:#33241b; color:#fff; font-size:17px; line-height:1.4; text-transform:none; letter-spacing:0; }
+  .trusted-group h3 i { color:#d5b392; font-size:20px; }
+  .trusted-logos { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; list-style:none; margin:0; padding:18px; }
+  .trusted-group:first-child .trusted-logos { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .trusted-logos li { display:flex; align-items:center; justify-content:center; background:white; border:1px solid #e8e0d7; border-radius:6px; padding:8px; min-height:100px; }
+  .trusted-logos img { display:block; width:100%; height:auto; object-fit:contain; }
+  @media(max-width:1199px) { .trusted-groups {gap:16px; grid-template-columns:1fr 1fr;} .trusted-group:first-child {grid-column:1/-1;} .trusted-group:first-child .trusted-logos {grid-template-columns:repeat(6,minmax(0,1fr));} }
+  @media(max-width:767px) { .trusted-section {padding:56px 0;} .trusted-heading {display:block;} .trusted-heading p {margin-top:16px;} .trusted-groups {grid-template-columns:1fr;} .trusted-group:first-child .trusted-logos {grid-template-columns:repeat(3,minmax(0,1fr));} .trusted-logos li {min-height:90px;} }
+  @media(max-width:380px) { .trusted-group:first-child .trusted-logos {grid-template-columns:repeat(2,minmax(0,1fr));} }
+</style>
