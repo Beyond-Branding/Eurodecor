@@ -155,6 +155,131 @@
   </div>
 </section>
 
+
+
+<!-- Why Choose Us Timeline -->
+<section class="why-choose-section">
+  <div class="container">
+
+    <div class="why-choose-timeline">
+
+      <!-- 01 -->
+      <div class="timeline-item left wow fadeInLeft" data-wow-delay=".1s">
+        <div class="timeline-content">
+          <span class="timeline-number">01</span>
+          <h3>INNOVATION-DRIVEN<br>APPROACH</h3>
+          <p>
+            We prioritize continuous innovation and R&D to stay
+            ahead of design trends and technology.
+          </p>
+        </div>
+      </div>
+
+      <!-- 02 -->
+      <div class="timeline-item right wow fadeInRight" data-wow-delay=".2s">
+        <div class="timeline-content">
+          <span class="timeline-number">02</span>
+          <h3>DESIGN LEADERSHIP</h3>
+          <p>
+            Recognized as pioneers in setting benchmarks for
+            design excellence and originality.
+          </p>
+        </div>
+      </div>
+
+      <!-- 03 -->
+      <div class="timeline-item left wow fadeInLeft" data-wow-delay=".1s">
+        <div class="timeline-content">
+          <span class="timeline-number">03</span>
+          <h3>PREMIUM PRODUCT<br>QUALITY</h3>
+          <p>
+            Only top-tier, rigorously tested materials that
+            meet the highest quality standards.
+          </p>
+        </div>
+      </div>
+
+      <!-- 04 -->
+      <div class="timeline-item right wow fadeInRight" data-wow-delay=".2s">
+        <div class="timeline-content">
+          <span class="timeline-number">04</span>
+          <h3>TIMELESS + TRENDSETTING<br>DESIGNS</h3>
+          <p>
+            A blend of contemporary trends and timeless
+            classics, reimagined with a modern twist.
+          </p>
+        </div>
+      </div>
+
+      <!-- 05 -->
+      <div class="timeline-item left wow fadeInLeft" data-wow-delay=".1s">
+        <div class="timeline-content">
+          <span class="timeline-number">05</span>
+          <h3>VERSATILE & EXPANSIVE<br>COLLECTION</h3>
+          <p>
+            A wide-ranging portfolio catering to diverse
+            aesthetic and functional needs.
+          </p>
+        </div>
+      </div>
+
+      <!-- 06 -->
+      <div class="timeline-item right wow fadeInRight" data-wow-delay=".2s">
+        <div class="timeline-content">
+          <span class="timeline-number">06</span>
+          <h3>ADVANCED<br>MANUFACTURING FACILITIES</h3>
+          <p>
+            State-of-the-art machinery equipped with
+            cutting-edge technology for precision,
+            consistency, and efficiency.
+          </p>
+        </div>
+      </div>
+
+      <!-- 07 -->
+      <div class="timeline-item left wow fadeInLeft" data-wow-delay=".1s">
+        <div class="timeline-content">
+          <span class="timeline-number">07</span>
+          <h3>TAILORED CLIENT<br>SOLUTIONS</h3>
+          <p>
+            Flexible customization options tailored to each
+            client's unique vision and space.
+          </p>
+        </div>
+      </div>
+
+      <!-- 08 -->
+      <div class="timeline-item right wow fadeInRight" data-wow-delay=".2s">
+        <div class="timeline-content">
+          <span class="timeline-number">08</span>
+          <h3>END-TO-END SUPPORT<br>SYSTEM</h3>
+          <p>
+            Seamless support from design consultation to
+            factory execution for hassle-free experiences.
+            In-depth understanding of client aspirations with
+            meticulous implementation at every stage.
+          </p>
+        </div>
+      </div>
+
+      <!-- 09 -->
+      <div class="timeline-item left wow fadeInLeft" data-wow-delay=".1s">
+        <div class="timeline-content">
+          <span class="timeline-number">09</span>
+          <h3>ROBUST DISTRIBUTION<br>NETWORK</h3>
+          <p>
+            A widespread, reliable distribution system
+            ensuring timely delivery across India.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
 <!-- Mission and Vision -->
 <section class="mission-vision-section">
   <div class="container">
@@ -336,6 +461,249 @@
       font-size: 11px;
     }
   }
+
+
+
+/* =========================================
+   WHY CHOOSE US - TIMELINE
+========================================= */
+
+.why-choose-section {
+  position: relative;
+  background: #F1EBE6;
+  padding: 130px 0 140px;
+  overflow: hidden;
+}
+
+/* Timeline container */
+
+.why-choose-timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 75px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Central vertical line */
+
+.why-choose-timeline::before {
+  content: "";
+  position: absolute;
+  top: 9px;
+  bottom: 9px;
+  left: 50%;
+  width: 1px;
+  background: rgba(49, 34, 29, 0.65);
+  transform: translateX(-50%);
+}
+
+/* Timeline items */
+
+.timeline-item {
+  position: relative;
+  min-width: 0;
+  min-height: 110px;
+}
+
+.timeline-item:nth-child(odd) {
+  grid-column: 1;
+  text-align: right;
+  padding-right: 55px;
+}
+
+.timeline-item:nth-child(even) {
+  grid-column: 2;
+  text-align: left;
+  padding-left: 55px;
+}
+
+/* Timeline dots */
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #897B77;
+  z-index: 2;
+  transition: transform 0.4s ease, background 0.4s ease;
+}
+
+.timeline-item:nth-child(odd)::before {
+  right: -9px;
+}
+
+.timeline-item:nth-child(even)::before {
+  left: -9px;
+}
+
+/* Dot hover effect */
+
+.timeline-item:hover::before {
+  transform: scale(1.3);
+  background: #A67C52;
+}
+
+/* Timeline content */
+
+.timeline-content {
+  max-width: 100%;
+}
+
+/* Number */
+
+.timeline-number {
+  display: block;
+  color: #A67C52;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+/* Headings */
+
+.timeline-content h3 {
+  color: #31221D;
+  font-family: inherit;
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.3px;
+  margin: 0 0 12px;
+}
+
+/* Descriptions */
+
+.timeline-content p {
+  color: #31221D;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 991px) {
+
+  .why-choose-section {
+    padding: 100px 0;
+  }
+
+  .why-choose-timeline {
+    row-gap: 60px;
+  }
+
+  .timeline-item:nth-child(odd) {
+    padding-right: 35px;
+  }
+
+  .timeline-item:nth-child(even) {
+    padding-left: 35px;
+  }
+
+  .timeline-content h3 {
+    font-size: 19px;
+  }
+
+  .timeline-content p {
+    font-size: 14px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 575px) {
+
+  .why-choose-section {
+    padding: 75px 0 85px;
+  }
+
+  .why-choose-timeline {
+    grid-template-columns: 1fr;
+    row-gap: 45px;
+    padding-left: 30px;
+  }
+
+  /* Move central line to left */
+
+  .why-choose-timeline::before {
+    left: 8px;
+    transform: none;
+    top: 8px;
+    bottom: 8px;
+  }
+
+  /* Align all items to left */
+
+  .timeline-item:nth-child(n) {
+    grid-column: 1;
+    text-align: left;
+    padding: 0 0 0 24px;
+    min-height: auto;
+  }
+
+  /* Mobile dots */
+
+  .timeline-item:nth-child(n)::before {
+    left: -29px;
+    right: auto;
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Mobile numbers */
+
+  .timeline-number {
+    font-size: 12px;
+    margin-bottom: 7px;
+  }
+
+  /* Mobile headings */
+
+  .timeline-content h3 {
+    font-size: 19px;
+    line-height: 1.35;
+    margin-bottom: 9px;
+  }
+
+  /* Mobile descriptions */
+
+  .timeline-content p {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 375px) {
+
+  .timeline-content h3 {
+    font-size: 17px;
+  }
+
+  .timeline-content p {
+    font-size: 13px;
+  }
+
+}
+
+
+
 </style>
 
 <script>
@@ -371,4 +739,6 @@
 
       formatNumber();
     });
+
+    
 </script>

@@ -74,104 +74,43 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
 </section>
 
 <!-- WHAT'S INCLUDED -->
-<!-- WHAT'S INCLUDED -->
 <section class="bg-light">
   <div class="container">
-    <div class="row g-4 justify-content-center">
-      <div class="col-12">
-        <div class="text-center mb-5">
-          <div class="subtitle wow fadeInUp" data-wow-delay=".0s">
-            What's Included
+  
+<div class="row g-4">
+  {collection.included.map((item, index) => (
+    <div
+      class="col-lg-4 col-md-6 wow fadeInUp"
+      data-wow-delay={`${index * 0.2}s`}
+    >
+      <div class="bg-color-op-1 rounded-1 p-40 h-100 relative overflow-hidden">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <div class="w-70px h-70px rounded-1 bg-dark text-light fs-32 text-center pt-3">
+            <i class:list={[
+              "fa-solid",
+              [
+                "fa-couch",
+                "fa-palette",
+                "fa-lightbulb",
+                "fa-ruler-combined",
+                "fa-store",
+                "fa-star"
+              ][index] || "fa-layer-group"
+            ]}></i>
           </div>
 
-          <h2 class="wow fadeInUp included-title" data-wow-delay=".2s">
-            {`Explore the Possibilities of ${collection.title}`}
-          </h2>
+          <span class="fs-14 text-dark fw-600">
+            {String(index + 1).padStart(2, "0")}
+          </span>
         </div>
+
+        <h3 class="fs-24">{item.title}</h3>
+        <p class="mb-0">{item.description}</p>
       </div>
     </div>
+  ))}
+</div>
 
-    <div class="row g-4">
-
-      <div class="col-md-4 wow fadeInUp" data-wow-delay=".0s">
-        <div class="bg-color-op-1 rounded-1 p-40 h-100 relative overflow-hidden">
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <div class="w-70px h-70px rounded-1 bg-dark text-light fs-32 text-center pt-3">
-              <i class="fa-solid fa-couch"></i>
-            </div>
-            <span class="fs-14 text-dark fw-600">01</span>
-          </div>
-          <h3 class="fs-24">{collection.included[0].title}</h3>
-          <p class="mb-0">{collection.included[0].description}</p>
-        </div>
-      </div>
-
-      <div class="col-md-4 wow fadeInUp" data-wow-delay=".2s">
-        <div class="bg-color-op-1 rounded-1 p-40 h-100 relative overflow-hidden">
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <div class="w-70px h-70px rounded-1 bg-dark text-light fs-32 text-center pt-3">
-              <i class="fa-solid fa-palette"></i>
-            </div>
-            <span class="fs-14 text-dark fw-600">02</span>
-          </div>
-          <h3 class="fs-24">{collection.included[1].title}</h3>
-          <p class="mb-0">{collection.included[1].description}</p>
-        </div>
-      </div>
-
-      <div class="col-md-4 wow fadeInUp" data-wow-delay=".4s">
-        <div class="bg-color-op-1 rounded-1 p-40 h-100 relative overflow-hidden">
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <div class="w-70px h-70px rounded-1 bg-dark text-light fs-32 text-center pt-3">
-              <i class="fa-solid fa-lightbulb"></i>
-            </div>
-            <span class="fs-14 text-dark fw-600">03</span>
-          </div>
-          <h3 class="fs-24">{collection.included[2].title}</h3>
-          <p class="mb-0">{collection.included[2].description}</p>
-        </div>
-      </div>
-
-      <div class="col-md-4 wow fadeInUp" data-wow-delay=".6s">
-        <div class="bg-color-op-1 rounded-1 p-40 h-100 relative overflow-hidden">
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <div class="w-70px h-70px rounded-1 bg-dark text-light fs-32 text-center pt-3">
-              <i class="fa-solid fa-ruler-combined"></i>
-            </div>
-            <span class="fs-14 text-dark fw-600">04</span>
-          </div>
-          <h3 class="fs-24">{collection.included[3].title}</h3>
-          <p class="mb-0">{collection.included[3].description}</p>
-        </div>
-      </div>
-
-      <div class="col-md-4 wow fadeInUp" data-wow-delay=".8s">
-        <div class="bg-color-op-1 rounded-1 p-40 h-100 relative overflow-hidden">
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <div class="w-70px h-70px rounded-1 bg-dark text-light fs-32 text-center pt-3">
-              <i class="fa-solid fa-store"></i>
-            </div>
-            <span class="fs-14 text-dark fw-600">05</span>
-          </div>
-          <h3 class="fs-24">{collection.included[4].title}</h3>
-          <p class="mb-0">{collection.included[4].description}</p>
-        </div>
-      </div>
-
-      <div class="col-md-4 wow fadeInUp" data-wow-delay="1s">
-        <div class="bg-color-op-1 rounded-1 p-40 h-100 relative overflow-hidden">
-          <div class="d-flex justify-content-between align-items-center mb-4">
-            <div class="w-70px h-70px rounded-1 bg-dark text-light fs-32 text-center pt-3">
-              <i class="fa-solid fa-star"></i>
-            </div>
-            <span class="fs-14 text-dark fw-600">06</span>
-          </div>
-          <h3 class="fs-24">{collection.included[5].title}</h3>
-          <p class="mb-0">{collection.included[5].description}</p>
-        </div>
-      </div>
-
-    </div>
   </div>
 </section>
 
