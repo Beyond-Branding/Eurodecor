@@ -12,7 +12,7 @@ interface Props {
           <!-- Logo and Brand Name -->
           <div class="de-flex-col">
             <div id="logo">
-              <a href="/index.html" class="brand-logo-link">
+              <a href="/" class="brand-logo-link">
                 <img
                   class="logo-main"
                   src="/images/logo1.png"
@@ -38,9 +38,9 @@ interface Props {
           <div class="de-flex-col header-col-mid">
             <ul id="mainmenu">
               <li>
-                <a class="menu-item" href="/index.html">
-                  Home
-                </a>
+                <a class="menu-item" href="/">
+  Home
+</a>
               </li>
 
               <li>
@@ -74,13 +74,7 @@ interface Props {
                     </a>
                   </li>
 
-                  <li>
-                    <a href="/category/canvas-collection-by-euro-veneers">
-                      <i class="fa-solid fa-download"></i>
-                      Canvas Collection by Euro Veneers
-                    </a>
-                  </li>
-
+                 
                   <li>
                     <a href="#">
                       <i class="fa-solid fa-download"></i>
@@ -225,20 +219,21 @@ interface Props {
     white-space: nowrap;
   }
 
-  /* Brand name */
   #logo .brand-name {
-    display: inline-block;
-    font-family:
-      "Drashti Copperplate",
-      "Copperplate Gothic Bold",
-      Copperplate,
-      serif;
-    font-size: 21px;
-    font-weight: 700;
-    letter-spacing: 0.4px;
-    line-height: 1.2;
-    color: #ffffff;
-  }
+  display: inline-block;
+  font-family:
+    "Drashti Copperplate",
+    "Copperplate Gothic Bold",
+    Copperplate,
+    serif;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  line-height: 1.2;
+  color: #ffffff;
+  font-variant-caps: all-small-caps;
+  text-transform: uppercase;
+}
 
   /* Keep brand text white in every header state */
   header.smaller #logo .brand-name,

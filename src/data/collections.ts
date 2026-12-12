@@ -96,12 +96,14 @@ const details = {
       "Design options for residential and commercial interiors",
     ],
     highlights: [
-      "Decorative Surface Designs",
-      "Contemporary Colours",
-      "Textured Finishes",
-      "Wood-Inspired Patterns",
-      "Stone-Inspired Designs",
-      "Interior Applications",
+       "Pioneers in Synchro Laminate Technology",
+  "Exclusive 9ft Laminate Collection in Synchro and Non-Synchro",
+  "Decorative Surface Designs",
+  "Contemporary Colour Palettes",
+  "Premium Textured Finishes",
+  "Wood-Inspired Patterns",
+  "Stone-Inspired Designs",
+  "Versatile Interior Applications"
     ],
     whyHeading: "Considered Surfaces for Everyday Living",
     process: [
@@ -190,11 +192,7 @@ const details = {
         description:
           "Consider linear grain, expressive figure and panel arrangements.",
       },
-      {
-        title: "Veneer Finishes",
-        description:
-          "Choose a finish direction that complements the wood and interior.",
-      },
+      
       {
         title: "Decorative Applications",
         description:
@@ -218,12 +216,15 @@ const details = {
       "Surface selection tailored to your design direction",
     ],
     highlights: [
-      "Natural Wood Selection",
-      "Grain and Texture Options",
-      "Veneer Finishes",
-      "Decorative Applications",
-      "Surface Customisation",
-      "Design Guidance",
+      "Premium Natural Wood Veneer Selection",
+  "State-of-the-Art Veneer Dyeing Unit",
+  "Advanced Pressing Facility – Up to 12ft",
+  "Customised Veneer Colours & Finishes",
+  "Bespoke Marquetry Designs",
+  "Intricate Decorative Inlay Work",
+  "CNC-Crafted Veneer Designs",
+  "Customised Fluted & 3D Surface Panels",
+  "Expert Design & Material Consultation"
     ],
     whyHeading: "Natural Character, Thoughtfully Selected",
     process: [
