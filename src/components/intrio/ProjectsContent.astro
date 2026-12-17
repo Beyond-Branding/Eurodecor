@@ -1,8 +1,10 @@
+
 ---
 import projects from "../../data/project.js";
+const selectedProjects = projects.slice(0, 6);
 ---
 
-<!-- Projects Banner -->
+<!-- PROJECTS BANNER -->
 <section class="bg-dark text-light relative jarallax">
 
     <img
@@ -12,9 +14,7 @@ import projects from "../../data/project.js";
     />
 
     <div class="container relative z-2">
-
         <div class="row gy-4 gx-5 align-items-center">
-
             <div class="col-md-8">
                 <div class="spacer-double sm-hide"></div>
 
@@ -27,11 +27,7 @@ import projects from "../../data/project.js";
                     <li class="active">Projects</li>
                 </ul>
             </div>
-
-            
-
         </div>
-
     </div>
 
     <div class="gradient-edge-bottom h-50 op-6"></div>
@@ -40,73 +36,348 @@ import projects from "../../data/project.js";
 </section>
 
 
-<!-- Projects Grid -->
-<section>
 
-    <div class="container">
 
-        <div class="row g-4">
+<!-- FULL WIDTH PROJECTS GALLERY -->
+<section class="projects-gallery-section">
 
-            {projects.map((project) => (
+    <div class="projects-collage">
 
-                <div class="col-lg-6">
-
-                    <div class="hover">
-
-                        <div class="relative overflow-hidden">
-
-                            <a
-                                class="d-block hover relative text-light"
-                                href={`/project-single.html?project=${project.slug}`}
-                            >
-
-                                <img
-                                    alt=""
-                                    class="abs w-80px p-20 z-2 top-0 end-0 p-4 hover-op-1"
-                                    src="/images/misc/up-right-arrow.webp"
-                                />
-
-                                <div class="abs w-50 z-4 p-4 mb-0">
-                                    <h2 class="fs-36">
-                                        {project.title}
-                                    </h2>
-                                </div>
-
-                                <div
-                                    class="relative overflow-hidden rounded-1 wow scaleIn"
-                                    data-wow-duration="1.5s"
-                                >
-                                    <img
-                                        alt={project.title}
-                                        class="w-100 hover-scale-1-2"
-                                        src={project.banner}
-                                    />
-                                </div>
-
-                                <div class="gradient-edge-top op-5 h-70"></div>
-
-                                <div class="extra-text abs lh-1 m-4 bottom-0 z-4 d-flex">
-
-                                    {project.tags.map((tag) => (
-                                        <div class="bg-blur p-2 me-2">
-                                            {tag}
-                                        </div>
-                                    ))}
-
-                                </div>
-
-                            </a>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            ))}
-
-        </div>
+        {projects.slice(0, 6).map((project, index) => (
+            <button
+                type="button"
+                class="collage-item"
+                data-index={index}
+                aria-label={`View project image ${index + 1}`}
+            >
+                <img
+                    src={project.banner}
+                    alt={project.title}
+                    loading="lazy"
+                />
+            </button>
+        ))}
 
     </div>
 
 </section>
+
+
+<!-- IMAGE LIGHTBOX -->
+<div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
+
+    <button class="lightbox-close" aria-label="Close gallery">
+        &times;
+    </button>
+
+    <button class="lightbox-prev" aria-label="Previous image">
+        &#10094;
+    </button>
+
+    <div class="lightbox-content">
+        <img id="lightboxImage" src="" alt="" />
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
+    <button class="lightbox-next" aria-label="Next image">
+        &#10095;
+    </button>
+
+</div>
+
+
+<style>
+    /* FULL WIDTH GALLERY */
+
+    .projects-gallery-section {
+        width: 100%;
+        padding: 20px;
+        background: #fff;
+    }
+
+    .projects-collage {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(280px, 42vh));
+        grid-template-areas:
+            "one two three three"
+            "four two five six";
+        gap: 12px;
+    }
+
+    /* IMAGE ITEMS */
+
+    .collage-item {
+        display: block;
+        position: relative;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        cursor: pointer;
+        background: #eee9e3;
+        border-radius: 3px;
+    }
+
+    .collage-item img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.6s ease;
+    }
+
+    .collage-item:hover img {
+        transform: scale(1.04);
+    }
+
+    .collage-item:nth-child(1) { grid-area: one; }
+    .collage-item:nth-child(2) { grid-area: two; }
+    .collage-item:nth-child(3) { grid-area: three; }
+    .collage-item:nth-child(4) { grid-area: four; }
+    .collage-item:nth-child(5) { grid-area: five; }
+    .collage-item:nth-child(6) { grid-area: six; }
+
+
+    /* LIGHTBOX */
+
+    .gallery-lightbox {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.95);
+        padding: 60px;
+    }
+
+    .gallery-lightbox.active {
+        display: flex;
+    }
+
+    .lightbox-content {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .lightbox-content img {
+        display: block;
+        max-width: 100%;
+        max-height: calc(100vh - 130px);
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        user-select: none;
+    }
+
+    .lightbox-counter {
+        color: #fff;
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    /* LIGHTBOX BUTTONS */
+
+    .lightbox-close,
+    .lightbox-prev,
+    .lightbox-next {
+        position: absolute;
+        z-index: 2;
+        border: 0;
+        color: #fff;
+        background: transparent;
+        cursor: pointer;
+        transition: opacity 0.3s ease;
+    }
+
+    .lightbox-close:hover,
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+        opacity: 0.6;
+    }
+
+    .lightbox-close {
+        top: 20px;
+        right: 30px;
+        font-size: 42px;
+    }
+
+    .lightbox-prev,
+    .lightbox-next {
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: 32px;
+        padding: 15px;
+    }
+
+    .lightbox-prev {
+        left: 20px;
+    }
+
+    .lightbox-next {
+        right: 20px;
+    }
+
+    /* TABLET */
+
+    @media (max-width: 991px) {
+        .projects-collage {
+            grid-template-rows: repeat(2, 300px) repeat(2, 220px);
+            grid-template-areas:
+                "one two"
+                "one two"
+                "three four"
+                "five six";
+            gap: 10px;
+        }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 576px) {
+        .projects-gallery-section {
+            padding: 10px;
+        }
+
+        .projects-collage {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: repeat(4, 180px);
+            grid-template-areas:
+                "one two"
+                "three two"
+                "four four"
+                "five six";
+            gap: 8px;
+        }
+
+        .gallery-lightbox {
+            padding: 15px;
+        }
+
+        .lightbox-prev {
+            left: 0;
+        }
+
+        .lightbox-next {
+            right: 0;
+        }
+
+        .lightbox-prev,
+        .lightbox-next {
+            font-size: 24px;
+            padding: 10px;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 75vh;
+        }
+
+        .lightbox-close {
+            top: 10px;
+            right: 15px;
+        }
+    }
+</style>
+
+
+<script>
+    const galleryItems = document.querySelectorAll(".collage-item");
+    const lightbox = document.getElementById("galleryLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const counter = document.getElementById("lightboxCounter");
+
+    const closeButton = document.querySelector(".lightbox-close");
+    const prevButton = document.querySelector(".lightbox-prev");
+    const nextButton = document.querySelector(".lightbox-next");
+
+    const images = Array.from(galleryItems).map((item) => ({
+        src: item.querySelector("img").src,
+        alt: item.querySelector("img").alt
+    }));
+
+    let currentIndex = 0;
+    let touchStartX = 0;
+
+    function showImage(index) {
+        currentIndex = (index + images.length) % images.length;
+
+        lightboxImage.src = images[currentIndex].src;
+        lightboxImage.alt = images[currentIndex].alt;
+
+        counter.textContent =
+            `${currentIndex + 1} / ${images.length}`;
+    }
+
+    function openLightbox(index) {
+        showImage(index);
+
+        lightbox.classList.add("active");
+        lightbox.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+        lightbox.classList.remove("active");
+        lightbox.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+    }
+
+    function nextImage() {
+        showImage(currentIndex + 1);
+    }
+
+    function prevImage() {
+        showImage(currentIndex - 1);
+    }
+
+    galleryItems.forEach((item, index) => {
+        item.addEventListener("click", () => openLightbox(index));
+    });
+
+    closeButton.addEventListener("click", closeLightbox);
+    nextButton.addEventListener("click", nextImage);
+    prevButton.addEventListener("click", prevImage);
+
+    lightbox.addEventListener("click", (event) => {
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (!lightbox.classList.contains("active")) return;
+
+        if (event.key === "Escape") closeLightbox();
+        if (event.key === "ArrowRight") nextImage();
+        if (event.key === "ArrowLeft") prevImage();
+    });
+
+    // Mobile swipe navigation
+
+    lightbox.addEventListener("touchstart", (event) => {
+        touchStartX = event.changedTouches[0].screenX;
+    }, { passive: true });
+
+    lightbox.addEventListener("touchend", (event) => {
+        const touchEndX = event.changedTouches[0].screenX;
+        const difference = touchEndX - touchStartX;
+
+        if (Math.abs(difference) > 50) {
+            difference < 0 ? nextImage() : prevImage();
+        }
+    }, { passive: true });
+</script>

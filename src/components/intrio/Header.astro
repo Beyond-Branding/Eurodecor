@@ -317,4 +317,41 @@ interface Props {
   });
 
   window.addEventListener("pageshow", updateHeaderBackground);
+
+  
+document.addEventListener("DOMContentLoaded", function () {
+
+  const openBtn = document.getElementById("btn-extra");
+  const closeBtn = document.querySelector(".custom-close-btn");
+  const panel = document.getElementById("extra-wrap");
+
+  if (!openBtn || !closeBtn || !panel) return;
+
+  // Open panel
+  function openPanel() {
+    panel.classList.add("custom-panel-visible");
+  }
+
+  // Close panel
+  function closePanel() {
+    panel.classList.remove("custom-panel-visible");
+  }
+
+  openBtn.addEventListener("click", openPanel);
+
+  openBtn.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openPanel();
+    }
+  });
+
+  closeBtn.addEventListener("click", function (event) {
+    event.preventDefault();
+    event.stopPropagation();
+    closePanel();
+  });
+
+});
+
 </script>
