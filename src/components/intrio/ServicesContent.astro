@@ -20,19 +20,20 @@
 
 
 
+
 <!-- PRODUCT COLLECTIONS -->
 <section class="product-collections">
     <div class="container">
-        <div class="row g-4" id="gallery">
+        <div class="row g-4 justify-content-center" id="gallery">
 
             <!-- Laminates -->
-            <div class="item col-lg-3 col-md-6 col-sm-12">
+            <div class="item col-lg-4 col-md-6 col-sm-12">
                 <div class="hover">
                     <div class="relative overflow-hidden">
                         <a class="d-block hover relative text-light" href="/services/laminates.html">
                             <img alt="" class="abs w-80px p-20 z-2 top-0 end-0 p-4 hover-op-1" src="/images/misc/up-right-arrow.webp"/>
                             <div class="abs z-4 p-4 pb-0 bottom-0 mb-0">
-                                <h2 class="fs-40 wow scale-in-mask" data-wow-delay=".6s">Laminates</h2>
+                                <h2 class="fs-40 wow scale-in-mask" data-wow-delay=".6s">LAMINATES</h2>
                             </div>
                             <div class="relative overflow-hidden rounded-1 wow scaleIn" data-wow-duration="1.5s">
                                 <img alt="" class="w-100 hover-scale-1-2 product-image" src="https://res.cloudinary.com/g81wchrp/image/upload/v1793705442/laminate.png"/>
@@ -44,7 +45,7 @@
             </div>
 
             <!-- Veneers -->
-            <div class="item col-lg-3 col-md-6 col-sm-12">
+            <div class="item col-lg-4 col-md-6 col-sm-12">
                 <div class="hover">
                     <div class="relative overflow-hidden">
                         <a class="d-block hover relative text-light" href="/services/veneers.html">
@@ -62,7 +63,7 @@
             </div>
 
             <!-- Marquetry -->
-            <div class="item col-lg-3 col-md-6 col-sm-12">
+            <div class="item col-lg-4 col-md-6 col-sm-12">
                 <div class="hover">
                     <div class="relative overflow-hidden">
                         <a class="d-block hover relative text-light" href="/services/marquetry.html">
@@ -79,27 +80,10 @@
                 </div>
             </div>
 
-            <!-- Parquetry -->
-            <div class="item col-lg-3 col-md-6 col-sm-12">
-                <div class="hover">
-                    <div class="relative overflow-hidden">
-                        <a class="d-block hover relative text-light" href="/services/parquetry.html">
-                            <img alt="" class="abs w-80px p-20 z-2 top-0 end-0 p-4 hover-op-1" src="/images/misc/up-right-arrow.webp"/>
-                            <div class="abs z-4 p-4 pb-0 bottom-0 mb-0">
-                                <h2 class="fs-40 wow scale-in-mask" data-wow-delay=".6s">PARQUETRY</h2>
-                            </div>
-                            <div class="relative overflow-hidden rounded-1 wow scaleIn" data-wow-duration="1.5s">
-                                <img alt="" class="w-100 hover-scale-1-2 product-image" src="https://res.cloudinary.com/g81wchrp/image/upload/v1793705176/parquetry.png"/>
-                            </div>
-                            <div class="gradient-edge-bottom h-70"></div>
-                        </a>
-                    </div>
-                </div>
-            </div>
-
         </div>
     </div>
 </section>
+
 
 
 <section class="section euro-difference">
@@ -182,28 +166,34 @@
 <!-- PAGE STYLES -->
 <style>
 
+
 /* PRODUCT COLLECTIONS */
 .product-collections {
-    padding: 60px 0;
+    padding: 70px 0;
+}
+
+.product-collections #gallery {
+    justify-content: center;
+    align-items: stretch;
+}
+
+.product-collections #gallery > .item {
+    flex: 0 0 33.333333%;
+    max-width: 33.333333%;
 }
 
 .product-collections .product-image {
     display: block;
     width: 100%;
-    height: 420px;
+    height: 440px;
     object-fit: cover;
 }
 
-/* Product grid */
-@media (min-width: 992px) {
-    .product-collections #gallery > .item {
-        width: 25%;
-    }
-}
-
+/* Tablet */
 @media (min-width: 576px) and (max-width: 991px) {
     .product-collections #gallery > .item {
-        width: 50%;
+        flex: 0 0 50%;
+        max-width: 50%;
     }
 
     .product-collections .product-image {
@@ -211,39 +201,19 @@
     }
 }
 
+/* Mobile */
 @media (max-width: 575px) {
+    .product-collections {
+        padding: 40px 0;
+    }
+
     .product-collections #gallery > .item {
-        width: 100%;
+        flex: 0 0 100%;
+        max-width: 100%;
     }
 
     .product-collections .product-image {
         height: 350px;
-    }
-}
-
-
-
-
-/* Align paragraph with the main heading */
-.difference-intro {
-    align-items: flex-start !important;
-}
-
-.difference-intro .col-lg-5 {
-    display: block;
-    padding-top: 65px;
-}
-
-.difference-intro .col-lg-5 p {
-    max-width: 480px;
-    margin: 0;
-    line-height: 1.8;
-}
-
-/* Mobile */
-@media (max-width: 991px) {
-    .difference-intro .col-lg-5 {
-        padding-top: 0;
     }
 }
 

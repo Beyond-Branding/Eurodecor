@@ -1,98 +1,235 @@
+
 ---
 import projects from "../../data/project.js";
+const selectedProjects = projects.slice(0, 6);
 ---
 
-
-<section>
+<section class="home-projects-section">
     <div class="container">
 
-        <div class="row mb-3 g-4 align-items-center justify-content-between">
+        <!-- PROJECTS HEADER -->
+        <div class="row mb-5 g-4 align-items-center justify-content-between">
 
             <div class="col-lg-4 wow fadeIn" data-wow-delay=".2s">
                 <div class="subtitle">Projects</div>
+
                 <h2 class="mb-2 wow fadeInRight">
                     THOUGHTFUL MATERIALS. TIMELESS SPACES.
                 </h2>
             </div>
 
-            <div class="col-lg-4">
+            <div class="col-lg-5">
                 <p>
-                    Explore a selection of projects where design meets materiality. Showcasing the versatility of Drashti Surfaces collections across diverse interiors, each project reflects a considered approach to aesthetics, detailing and material selection. From distinctive design elements to thoughtfully crafted spaces, discover how our surfaces bring creative visions to life.
+                    Explore a selection of projects where design meets materiality.
+                    Showcasing the versatility of Drashti Surfaces collections
+                    across diverse interiors, each project reflects a considered
+                    approach to aesthetics, detailing and material selection.
+                    From distinctive design elements to thoughtfully crafted
+                    spaces, discover how our surfaces bring creative visions to life.
                 </p>
-            </div>
-
-            <div class="col-lg-4">
-                <div class="relative">
-                    <div class="de-custom-nav d-flex flex-end"
-                        data-target="#projects-carousel">
-                        <div class="d-prev circle"></div>
-                        <div class="d-next circle"></div>
-                    </div>
-                </div>
             </div>
 
         </div>
 
-        <div class="row">
-            <div class="col-lg-12">
 
-                <div class="owl-carousel owl-theme owl-2-cols"
-                    id="projects-carousel">
+        <!-- PROJECTS COLLAGE -->
+        <div class="home-projects-collage">
 
-                    {projects.map((project, index) => (
-                        <div class="item" key={project.slug}>
-                            <div class="hover">
-                                <div class="relative overflow-hidden">
+            {selectedProjects.map((project) => (
+                <a
+                    class="home-project-item"
+                    href={`/project-single.html?project=${project.slug}`}
+                    aria-label={`View ${project.title}`}
+                >
+                    <img
+                        src={project.banner}
+                        alt={project.title}
+                        loading="lazy"
+                    />
 
-                                    <a
-                                        class="d-block hover relative text-light"
-                                        href={`/project-single.html?project=${project.slug}`}
-                                    >
+                    <div class="home-project-overlay"></div>
 
-                                        <img
-                                            alt=""
-                                            class="abs w-80px p-20 z-2 top-0 end-0 p-4 hover-op-1"
-                                            src="/images/misc/up-right-arrow.webp"
-                                        />
+                    <div class="home-project-arrow">
+                        <img
+                            src="/images/misc/up-right-arrow.webp"
+                            alt=""
+                        />
+                    </div>
+                </a>
+            ))}
 
-                                        <div class="abs w-50 z-4 p-4 mb-0">
-                                            <h2 class="fs-36">
-                                                {project.title}
-                                            </h2>
-                                        </div>
+        </div>
 
-                                        <div
-                                            class="relative overflow-hidden rounded-1 wow scaleIn"
-                                            data-wow-duration="1.5s"
-                                        >
-                                            <img
-                                                alt={project.title}
-                                                class="w-100 hover-scale-1-2"
-                                                src={project.banner}
-                                            />
-                                        </div>
-
-                                        <div class="gradient-edge-top op-5 h-70"></div>
-
-                                        <div class="extra-text abs lh-1 m-4 bottom-0 z-4 d-flex">
-                                            {project.tags.map((tag) => (
-                                                <div class="bg-blur p-2 me-2">
-                                                    {tag}
-                                                </div>
-                                            ))}
-                                        </div>
-
-                                    </a>
-
-                                </div>
-                            </div>
-                        </div>
-                    ))}
-
-                </div>
-
-            </div>
+        <!-- VIEW ALL PROJECTS -->
+        <div class="text-center mt-5">
+            <a href="/projects.html" class="btn-main">
+                <span>View All Projects</span>
+            </a>
         </div>
 
     </div>
 </section>
+
+
+<style>
+
+    /* SECTION */
+
+    .home-projects-section {
+        padding: 90px 0;
+    }
+
+    /* COLLAGE */
+
+    .home-projects-collage {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-rows: repeat(2, 230px);
+        grid-template-areas:
+            "one two three three"
+            "four two five six";
+        gap: 14px;
+        width: 100%;
+    }
+
+    /* IMAGE ITEMS */
+
+    .home-project-item {
+        position: relative;
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+        background: #eee9e3;
+        border-radius: 3px;
+    }
+
+    .home-project-item > img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        transition: transform 0.7s ease;
+    }
+
+    .home-project-item:hover > img {
+        transform: scale(1.05);
+    }
+
+    /* GRID ARRANGEMENT */
+
+    .home-project-item:nth-child(1) {
+        grid-area: one;
+    }
+
+    .home-project-item:nth-child(2) {
+        grid-area: two;
+    }
+
+    .home-project-item:nth-child(3) {
+        grid-area: three;
+    }
+
+    .home-project-item:nth-child(4) {
+        grid-area: four;
+    }
+
+    .home-project-item:nth-child(5) {
+        grid-area: five;
+    }
+
+    .home-project-item:nth-child(6) {
+        grid-area: six;
+    }
+
+    /* HOVER OVERLAY */
+
+    .home-project-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.08);
+        opacity: 0;
+        transition: opacity 0.4s ease;
+    }
+
+    .home-project-item:hover .home-project-overlay {
+        opacity: 1;
+    }
+
+    /* ARROW */
+
+    .home-project-arrow {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+        width: 38px;
+        height: 38px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        opacity: 0;
+        transform: translateY(5px);
+        transition: all 0.3s ease;
+    }
+
+    .home-project-arrow img {
+        width: 17px;
+        height: 17px;
+        object-fit: contain;
+    }
+
+    .home-project-item:hover .home-project-arrow {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* TABLET */
+
+    @media (max-width: 991px) {
+
+        .home-projects-collage {
+            grid-template-rows: repeat(2, 200px) repeat(2, 180px);
+            grid-template-areas:
+                "one two"
+                "one two"
+                "three four"
+                "five six";
+            gap: 12px;
+        }
+
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 576px) {
+
+        .home-projects-section {
+            padding: 55px 0;
+        }
+
+        .home-projects-collage {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-rows: repeat(4, 150px);
+            grid-template-areas:
+                "one two"
+                "three two"
+                "four four"
+                "five six";
+            gap: 9px;
+        }
+
+        .home-project-arrow {
+            width: 30px;
+            height: 30px;
+            top: 10px;
+            right: 10px;
+        }
+
+    }
+
+</style>
