@@ -15,102 +15,115 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
 ---
 
 <!-- HERO BANNER -->
-<section class="bg-dark text-light relative jarallax collection-hero">
+<section class="collection-hero">
+
   <img
-    alt=""
-    class="jarallax-img"
+    alt={collection.title}
+    class="collection-hero-image"
     src={collection.bannerImage || collection.image}
   />
 
-  <div class="container relative z-2 collection-hero-container">
-
-    <!-- Banner description -->
-    <div class="row gy-4 gx-5 align-items-center">
-      <div class="col-md-4 ms-auto">
-        <p class="mb-0 wow fadeInRight" data-wow-delay=".2s">
-          {collection.bannerDescription}
-        </p>
-      </div>
-    </div>
-
-    <!-- Breadcrumb at bottom-left -->
-    <div class="collection-breadcrumb">
-      <ul class="crumb">
-        <li><a href="/index.html">Home</a></li>
-        <li class="active">{collection.title}</li>
-      </ul>
-    </div>
-
+  <div class="collection-breadcrumb">
+    <ul class="crumb">
+      <li><a href="/index.html">Home</a></li>
+      <li class="active">{collection.title}</li>
+    </ul>
   </div>
+
 </section>
 
 <CollectionRange collection={collection} />
 
 <!-- WHAT WE DO -->
-<section>
+<section class="what-we-do">
   <div class="container">
-    <div class="row g-4 justify-content-between">
-      <div class="col-lg-6">
-        <div class="subtitle wow fadeInUp" data-wow-delay=".2s">What We Do</div>
-        <h2 class="wow fadeInUp" data-wow-delay=".4s">{collection.whatHeading}</h2>
-        <p class="wow fadeInUp" data-wow-delay=".6s">{collection.whatDescription}</p>
+    <div class="what-we-do-content">
+      <div class="subtitle wow fadeInUp" data-wow-delay=".2s">
+        What We Do
       </div>
 
-      <div class="col-lg-5">
-        <div class="bg-dark-1 text-light p-40 rounded-1 wow fadeInUp" data-wow-delay=".8s">
-          <h3>Service Highlights</h3>
-          <ul class="ul-check">
-            <li>{collection.highlights[0]}</li>
-            <li>{collection.highlights[1]}</li>
-            <li>{collection.highlights[2]}</li>
-            <li>{collection.highlights[3]}</li>
-            <li>{collection.highlights[4]}</li>
-            <li>{collection.highlights[5]}</li>
-          </ul>
-        </div>
-      </div>
+      <h2 class="wow fadeInUp" data-wow-delay=".4s">
+        {collection.whatHeading}
+      </h2>
+
+      <p class="wow fadeInUp" data-wow-delay=".6s">
+        {collection.whatDescription}
+      </p>
     </div>
   </div>
 </section>
 
+<style>
+  .what-we-do {
+    padding: 100px 20px;
+  }
+
+  .what-we-do-content {
+    max-width: 850px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .what-we-do-content .subtitle {
+    margin-bottom: 18px;
+  }
+
+  .what-we-do-content h2 {
+    max-width: 750px;
+    margin: 0 auto 24px;
+    line-height: 1.2;
+  }
+
+  .what-we-do-content p {
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.8;
+    opacity: 0.8;
+  }
+
+  @media (max-width: 767px) {
+    .what-we-do {
+      padding: 65px 15px;
+    }
+  }
+</style>
+
 <!-- WHAT'S INCLUDED -->
 <section class="bg-light">
   <div class="container">
-  
-<div class="row g-4">
-  {collection.included.map((item, index) => (
-    <div
-      class="col-lg-4 col-md-6 wow fadeInUp"
-      data-wow-delay={`${index * 0.2}s`}
-    >
-      <div class="bg-color-op-1 rounded-1 p-40 h-100 relative overflow-hidden">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-          <div class="w-70px h-70px rounded-1 bg-dark text-light fs-32 text-center pt-3">
-            <i class:list={[
-              "fa-solid",
-              [
-                "fa-couch",
-                "fa-palette",
-                "fa-lightbulb",
-                "fa-ruler-combined",
-                "fa-store",
-                "fa-star"
-              ][index] || "fa-layer-group"
-            ]}></i>
+    <div class="row g-4">
+      {collection.included.map((item, index) => (
+        <div
+          class="col-lg-4 col-md-6 wow fadeInUp"
+          data-wow-delay={`${index * 0.2}s`}
+        >
+          <div class="bg-color-op-1 rounded-1 p-40 h-100 relative overflow-hidden">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+              <div class="w-70px h-70px rounded-1 bg-dark text-light fs-32 text-center pt-3">
+                <i class:list={[
+                  "fa-solid",
+                  [
+                    "fa-couch",
+                    "fa-palette",
+                    "fa-lightbulb",
+                    "fa-ruler-combined",
+                    "fa-store",
+                    "fa-star"
+                  ][index] || "fa-layer-group"
+                ]}></i>
+              </div>
+
+              <span class="fs-14 text-dark fw-600">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+            </div>
+
+            <h3 class="fs-24">{item.title}</h3>
+            <p class="mb-0">{item.description}</p>
           </div>
-
-          <span class="fs-14 text-dark fw-600">
-            {String(index + 1).padStart(2, "0")}
-          </span>
         </div>
-
-        <h3 class="fs-24">{item.title}</h3>
-        <p class="mb-0">{item.description}</p>
-      </div>
+      ))}
     </div>
-  ))}
-</div>
-
   </div>
 </section>
 
@@ -120,7 +133,6 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
 
     <div class="row g-4 justify-content-center">
       <div class="col-12 text-center">
-
         <div class="subtitle wow fadeInUp" data-wow-delay=".0s">
           Our Process
         </div>
@@ -128,9 +140,9 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
         <h2 class="wow fadeInUp process-title" data-wow-delay=".2s">
           {`From Inspiration to ${collection.title} Application`}
         </h2>
-
       </div>
     </div>
+
     <div class="row justify-content-center">
 
       <div class="col-6 col-md-3 de-step wow fadeInRight" data-wow-delay=".4s">
@@ -186,6 +198,7 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
       <div class="col-lg-6">
         <div class="subtitle wow fadeInUp" data-wow-delay=".2s">Why Choose Us</div>
         <h2 class="wow fadeInUp" data-wow-delay=".4s">{collection.whyHeading}</h2>
+
         <ul class="ul-check wow fadeInUp" data-wow-delay=".6s">
           <li>{collection.why[0]}</li>
           <li>{collection.why[1]}</li>
@@ -200,80 +213,94 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
 </section>
 
 <style>
-  .collection-hero {
-    position: relative;
-    min-height: 520px;
-    display: flex;
-    align-items: center;
-    overflow: hidden;
-  }
 
-  .collection-hero-container {
-    position: relative;
-    width: 100%;
-    min-height: 520px;
-    display: flex;
-    align-items: center;
-    box-sizing: border-box;
-    padding-top: 100px;
-    padding-bottom: 90px;
-  }
+/* =================================
+   PRODUCT HERO BANNER
+================================= */
 
-  .collection-breadcrumb {
-    position: absolute;
-    left: 12px;
-    bottom: 28px;
-    z-index: 5;
-  }
+.collection-hero {
+  position: relative;
+  width: 100%;
+  height: auto !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0;
+  overflow: hidden;
+  background: #29231f;
+  line-height: 0;
+}
 
-  .collection-breadcrumb .crumb {
-    margin: 0;
-    font-size: 19px;
-  }
+.collection-hero-image {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  max-width: 100%;
+  object-fit: contain !important;
+  object-position: center;
+}
 
-  .collection-breadcrumb .crumb li {
-    font-size: 19px;
-  }
+/* BREADCRUMB */
 
-  .collection-breadcrumb .crumb a,
-  .collection-breadcrumb .crumb li {
-    font-size: 19px;
-  }
+.collection-breadcrumb {
+  position: absolute;
+  left: 12px;
+  bottom: 28px;
+  z-index: 5;
+  line-height: 1.5;
+}
 
-  .collection-why-image {
-    width: 100%;
-    aspect-ratio: 2000 / 1271;
-    object-fit: cover;
-  }
+.collection-breadcrumb .crumb {
+  margin: 0;
+  font-size: 19px;
+}
 
-  @media (max-width: 767px) {
-    .collection-hero,
-    .collection-hero-container {
-      min-height: 400px;
-    }
+.collection-breadcrumb .crumb li,
+.collection-breadcrumb .crumb a {
+  font-size: 19px;
+}
 
-    .collection-breadcrumb {
-      bottom: 22px;
-    }
+/* WHY CHOOSE US IMAGE */
 
-    .collection-breadcrumb .crumb,
-    .collection-breadcrumb .crumb li,
-    .collection-breadcrumb .crumb a {
-      font-size: 16px;
-    }
-  }
+.collection-why-image {
+  width: 100%;
+  aspect-ratio: 2000 / 1271;
+  object-fit: cover;
+}
 
-  .de-step .step-icon i {
+/* PROCESS ICONS */
+
+.de-step .step-icon i {
   color: #c9a987;
 }
+
 .included-heading h2 {
   margin: 0;
   white-space: nowrap;
 }
+
+/* TABLET */
 
 @media (max-width: 991px) {
   .included-heading h2 {
     white-space: normal;
   }
 }
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .collection-breadcrumb {
+    left: 12px;
+    bottom: 15px;
+  }
+
+  .collection-breadcrumb .crumb,
+  .collection-breadcrumb .crumb li,
+  .collection-breadcrumb .crumb a {
+    font-size: 14px;
+  }
+
+}
+
 </style>

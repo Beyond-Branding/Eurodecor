@@ -15,7 +15,7 @@ const details = {
         image:
           "https://res.cloudinary.com/g81wchrp/image/upload/v1793899967/lam1.png",
         bannerImage:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793896653/lam_banner.png",
+          "https://res.cloudinary.com/g81wchrp/image/upload/v1797504287/3l.png",
       },
       {
         name: null,
