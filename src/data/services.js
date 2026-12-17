@@ -4,7 +4,7 @@ const services = [
     title: "",
     image:
       "https://res.cloudinary.com/g81wchrp/image/upload/v1793705442/laminate.png",
-    bannerImage: "https://res.cloudinary.com/g81wchrp/image/upload/v1793896653/lam_banner.png",
+    bannerImage: "https://res.cloudinary.com/g81wchrp/image/upload/v1797504288/4l.png",
     tags: ["Surfaces", "Interiors"],
   },
   {
@@ -12,7 +12,7 @@ const services = [
     title: "",
     image:
       "https://res.cloudinary.com/g81wchrp/image/upload/v1794988683/veneer_2.png",
-    bannerImage: "https://res.cloudinary.com/g81wchrp/image/upload/v1793896654/0._Veneer_Banner.png",
+    bannerImage: "https://res.cloudinary.com/g81wchrp/image/upload/v1797504290/2l.png",
     tags: ["Natural Wood", "Finishes"],
   },
   {
