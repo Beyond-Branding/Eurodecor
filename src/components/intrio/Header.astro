@@ -1,3 +1,4 @@
+
 ---
 interface Props {
   variant?: string;
@@ -38,9 +39,7 @@ interface Props {
           <div class="de-flex-col header-col-mid">
             <ul id="mainmenu">
               <li>
-                <a class="menu-item" href="/">
-  Home
-</a>
+                <a class="menu-item" href="/">Home</a>
               </li>
 
               <li>
@@ -61,8 +60,12 @@ interface Props {
                 </a>
               </li>
 
-              <li>
-                <a class="menu-item" href="#">
+              <li class="catalogue-menu-item">
+                <a
+                  class="menu-item catalogue-toggle"
+                  href="#"
+                  aria-expanded="false"
+                >
                   Catalogue
                 </a>
 
@@ -74,7 +77,6 @@ interface Props {
                     </a>
                   </li>
 
-                 
                   <li>
                     <a href="#">
                       <i class="fa-solid fa-download"></i>
@@ -137,7 +139,6 @@ interface Props {
           <!-- Right-side controls -->
           <div class="de-flex-col">
             <div class="menu_side_area">
-              <!-- Mobile navigation toggle -->
               <span
                 id="menu-btn"
                 role="button"
@@ -148,7 +149,6 @@ interface Props {
               ></span>
             </div>
 
-            <!-- Desktop hamburger / information panel -->
             <div
               id="btn-extra"
               role="button"
@@ -197,14 +197,14 @@ interface Props {
       box-shadow 0.3s ease !important;
   }
 
-  /* Brown after scrolling or while the mobile menu is open */
+  /* Brown after scrolling or while mobile menu is open */
   header.fixed-brand-header.is-scrolled,
   header.fixed-brand-header.menu-open {
     background: #341f16 !important;
     box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1) !important;
   }
 
-  /* Allow scrolling inside the expanded mobile menu */
+  /* Allow scrolling inside expanded mobile menu */
   header.fixed-brand-header.menu-open {
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -220,20 +220,20 @@ interface Props {
   }
 
   #logo .brand-name {
-  display: inline-block;
-  font-family:
-    "Drashti Copperplate",
-    "Copperplate Gothic Bold",
-    Copperplate,
-    serif;
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: 0.4px;
-  line-height: 1.2;
-  color: #ffffff;
-  font-variant-caps: all-small-caps;
-  text-transform: uppercase;
-}
+    display: inline-block;
+    font-family:
+      "Drashti Copperplate",
+      "Copperplate Gothic Bold",
+      Copperplate,
+      serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    line-height: 1.2;
+    color: #ffffff;
+    font-variant-caps: all-small-caps;
+    text-transform: uppercase;
+  }
 
   /* Keep brand text white in every header state */
   header.smaller #logo .brand-name,
@@ -301,6 +301,34 @@ interface Props {
       transition: none !important;
     }
   }
+
+  /* Keep mobile navigation links clickable */
+  @media (max-width: 991px) {
+    #mainmenu li,
+    #mainmenu li a,
+    #mainmenu li ul,
+    #mainmenu li ul li,
+    #mainmenu li ul li a {
+      pointer-events: auto !important;
+    }
+
+    #mainmenu li a {
+      cursor: pointer !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Open Catalogue submenu */
+    #mainmenu > li.catalogue-menu-item.catalogue-open > ul {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      height: auto !important;
+      max-height: 1000px !important;
+      position: relative !important;
+      overflow: visible !important;
+      pointer-events: auto !important;
+    }
+  }
 </style>
 
 <script>
@@ -318,40 +346,64 @@ interface Props {
 
   window.addEventListener("pageshow", updateHeaderBackground);
 
-  
-document.addEventListener("DOMContentLoaded", function () {
+  document.addEventListener("DOMContentLoaded", function () {
+    /* Information panel */
+    const openBtn = document.getElementById("btn-extra");
+    const closeBtn = document.querySelector(".custom-close-btn");
+    const panel = document.getElementById("extra-wrap");
 
-  const openBtn = document.getElementById("btn-extra");
-  const closeBtn = document.querySelector(".custom-close-btn");
-  const panel = document.getElementById("extra-wrap");
+    if (openBtn && closeBtn && panel) {
+      function openPanel() {
+        panel.classList.add("custom-panel-visible");
+      }
 
-  if (!openBtn || !closeBtn || !panel) return;
+      function closePanel() {
+        panel.classList.remove("custom-panel-visible");
+      }
 
-  // Open panel
-  function openPanel() {
-    panel.classList.add("custom-panel-visible");
-  }
+      openBtn.addEventListener("click", openPanel);
 
-  // Close panel
-  function closePanel() {
-    panel.classList.remove("custom-panel-visible");
-  }
+      openBtn.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openPanel();
+        }
+      });
 
-  openBtn.addEventListener("click", openPanel);
+      closeBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        closePanel();
+      });
+    }
 
-  openBtn.addEventListener("keydown", function (event) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      openPanel();
+    /* Mobile Catalogue dropdown */
+    const catalogueLink = document.querySelector(
+      "#mainmenu > li.catalogue-menu-item > a.catalogue-toggle"
+    );
+
+    if (catalogueLink) {
+      const catalogueItem = catalogueLink.parentElement;
+
+      catalogueLink.addEventListener(
+        "click",
+        function (event) {
+          if (window.innerWidth <= 991) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            const isOpen = catalogueItem.classList.toggle(
+              "catalogue-open"
+            );
+
+            catalogueLink.setAttribute(
+              "aria-expanded",
+              String(isOpen)
+            );
+          }
+        },
+        true
+      );
     }
   });
-
-  closeBtn.addEventListener("click", function (event) {
-    event.preventDefault();
-    event.stopPropagation();
-    closePanel();
-  });
-
-});
-
 </script>
