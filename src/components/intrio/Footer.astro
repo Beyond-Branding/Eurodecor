@@ -16,7 +16,7 @@
 
                 <div class="social-icons footer-social">
 
-                <a href="https://wa.me/918655650601" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                    <a href="https://wa.me/918655650601" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
                         <i class="fa-brands fa-whatsapp"></i>
                     </a>
 
@@ -32,8 +32,6 @@
                         <i class="fa-brands fa-facebook-f"></i>
                     </a>
 
-                
-
                 </div>
 
             </div>
@@ -45,7 +43,7 @@
                 <h2>Quick Links</h2>
 
                 <ul class="footer-links-list">
-                    <li><a href="/index.html">Home</a></li>
+                    <li><a href="/">Home</a></li>
                     <li><a href="/services.html">Our Services</a></li>
                     <li><a href="/projects.html">Projects</a></li>
                     <li><a href="/about.html">About Us</a></li>
@@ -70,7 +68,7 @@
                     <li><a href="/category/ess-by-euro"><i class="fa-solid fa-download" aria-hidden="true"></i>EURO Smart Step</a></li>
                     <li><a href="/category/pro-plus-by-euro-mica"><i class="fa-solid fa-download" aria-hidden="true"></i>EURO Pro Plus</a></li>
                     <li><a href="/catalouges/EURO Diet Folder.pdf"><i class="fa-solid fa-download" aria-hidden="true"></i>EURO Diet</a></li>
-</ul>
+                </ul>
 
             </div>
 
@@ -81,10 +79,12 @@
                 <div class="footer-contact-heading">
                     <h2>Get in Touch</h2>
 
-                    <img
-                        alt=""
-                        src="/images/ui/up-right-arrow.webp"
-                    />
+                    <a href="/contact.html#contact-enquiry" aria-label="Go to contact enquiry form">
+                        <img
+                            alt=""
+                            src="/images/ui/up-right-arrow.webp"
+                        />
+                    </a>
                 </div>
 
                 <div class="contact-item">
@@ -97,14 +97,13 @@
                 </div>
 
                 <div class="contact-item">
-
                     <div class="op-5 fs-15">Phone</div>
 
-                    <h3>
-                        <a href="tel:+912247509991">+91 22 4750 9991</a>,
+                    <h3 class="phone-numbers">
+                        <a href="tel:+912247509991">+91 22 4750 9991</a>
+                        <span class="phone-separator">,</span>
                         <a href="tel:+918655650601">+91 86556 50601</a>
                     </h3>
-
                 </div>
 
                 <div class="contact-item">
@@ -141,7 +140,6 @@
 
 
 <style>
-
 
 /* ==========================================
    FOOTER BASE
@@ -634,5 +632,16 @@
 
 }
 
+.custom-footer .phone-numbers {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 4px;
+}
+
+.custom-footer .phone-separator {
+    color: #F0EBE5;
+}
 
 </style>
