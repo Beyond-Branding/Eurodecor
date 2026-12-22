@@ -1,10 +1,67 @@
 
 ---
-import projects from "../../data/project.js";
-const selectedProjects = projects.slice(0, 6);
+const galleryImages = [
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792046756/APS2.png", alt: "Project Image 1" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792046753/APS9.jpg", alt: "Project Image 2" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792046752/APS8.jpg", alt: "Project Image 3" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792046752/APS10.jpg", alt: "Project Image 4" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792046750/APS4.jpg", alt: "Project Image 5" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792046750/APS1.jpg", alt: "Project Image 6" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792046748/APS7.jpg", alt: "Project Image 7" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792046748/APS3.jpg", alt: "Project Image 8" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792046746/APS6.jpg", alt: "Project Image 9" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792046745/APS5.jpg", alt: "Project Image 10" },
+
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1793871369/DW1_1.jpg", alt: "Project Image 11" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792047513/DW6.jpg", alt: "Project Image 12" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792047513/DW5.jpg", alt: "Project Image 13" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792047513/DW4.jpg", alt: "Project Image 14" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792047513/DW7.jpg", alt: "Project Image 15" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792047512/DW3.jpg", alt: "Project Image 16" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792047512/DW2.jpg", alt: "Project Image 17" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1793702019/dw2ii_1_1.png", alt: "Project Image 18" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1793701854/dw2iii_1_1_1.png", alt: "Project Image 19" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1793701804/dw2iv_1.png", alt: "Project Image 20" },
+
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792047920/NO5.jpg", alt: "Project Image 21" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792047918/NO3.jpg", alt: "Project Image 22" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792047918/NO4.jpg", alt: "Project Image 23" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792047917/NO1.jpg", alt: "Project Image 24" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792047916/NO2.jpg", alt: "Project Image 25" },
+
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1793879280/OSC1_1.jpg", alt: "Project Image 26" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792048288/OSC4.jpg", alt: "Project Image 27" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792048283/OSC6.jpg", alt: "Project Image 28" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792048283/OSC3.jpg", alt: "Project Image 29" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792048282/OSC5.jpg", alt: "Project Image 30" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792048281/OSC2.jpg", alt: "Project Image 31" },
+
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1793879080/PO5.jpg", alt: "Project Image 32" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1793879078/PO4_2.jpg", alt: "Project Image 33" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792048707/PO1.jpg", alt: "Project Image 34" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792048707/PO2.jpg", alt: "Project Image 35" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792048705/P03.jpg", alt: "Project Image 36" },
+
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792048910/sao4.jpg", alt: "Project Image 37" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792048908/sao3.jpg", alt: "Project Image 38" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792048906/sao2.jpg", alt: "Project Image 39" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792048905/sao1.jpg", alt: "Project Image 40" },
+
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1793879422/sb4.png", alt: "Project Image 41" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1793879415/sb5.png", alt: "Project Image 42" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1793701108/sb1.png", alt: "Project Image 43" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1793701108/sb2.png", alt: "Project Image 44" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1793701108/sb3.png", alt: "Project Image 45" },
+
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792049032/va4.jpg", alt: "Project Image 46" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792049029/va3.jpg", alt: "Project Image 47" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792049028/va1.jpg", alt: "Project Image 48" },
+    { src: "https://res.cloudinary.com/g81wchrp/image/upload/v1792049025/8_1.jpg", alt: "Project Image 49" },
+];
 ---
 
 <!-- PROJECTS BANNER -->
+
 <section class="bg-dark text-light relative jarallax">
 
     <img
@@ -16,6 +73,7 @@ const selectedProjects = projects.slice(0, 6);
     <div class="container relative z-2">
         <div class="row gy-4 gx-5 align-items-center">
             <div class="col-md-8 projects-banner-content">
+
                 <div class="spacer-double sm-hide"></div>
 
                 <h1 class="mb-3 wow fadeInUp" data-wow-delay=".2s">
@@ -26,6 +84,7 @@ const selectedProjects = projects.slice(0, 6);
                     <li><a href="/index.html">Home</a></li>
                     <li class="active">Projects</li>
                 </ul>
+
             </div>
         </div>
     </div>
@@ -36,22 +95,25 @@ const selectedProjects = projects.slice(0, 6);
 </section>
 
 
-<!-- FULL WIDTH PROJECTS GALLERY -->
+<!-- PROJECT COLLAGE -->
+
 <section class="projects-gallery-section">
 
     <div class="projects-collage">
 
-        {projects.slice(0, 6).map((project, index) => (
+        {galleryImages.map((image, index) => (
             <button
                 type="button"
                 class="collage-item"
                 data-index={index}
-                aria-label={`View project image ${index + 1}`}
+                data-full={image.src}
+                aria-label={`View ${image.alt}`}
             >
                 <img
-                    src={project.banner}
-                    alt={project.title}
-                    loading="lazy"
+                    src={image.src}
+                    alt={image.alt}
+                    loading={index < 4 ? "eager" : "lazy"}
+                    decoding="async"
                 />
             </button>
         ))}
@@ -61,14 +123,18 @@ const selectedProjects = projects.slice(0, 6);
 </section>
 
 
-<!-- IMAGE LIGHTBOX -->
-<div class="gallery-lightbox" id="galleryLightbox" aria-hidden="true">
+<!-- LIGHTBOX -->
 
-    <button class="lightbox-close" aria-label="Close gallery">
+<div
+    class="gallery-lightbox"
+    id="galleryLightbox"
+    aria-hidden="true"
+>
+    <button class="lightbox-close" aria-label="Close gallery" type="button">
         &times;
     </button>
 
-    <button class="lightbox-prev" aria-label="Previous image">
+    <button class="lightbox-prev" aria-label="Previous image" type="button">
         &#10094;
     </button>
 
@@ -77,313 +143,400 @@ const selectedProjects = projects.slice(0, 6);
         <div class="lightbox-counter" id="lightboxCounter"></div>
     </div>
 
-    <button class="lightbox-next" aria-label="Next image">
+    <button class="lightbox-next" aria-label="Next image" type="button">
         &#10095;
     </button>
-
 </div>
 
 
 <style>
-    /* PROJECTS BANNER - MOBILE TITLE POSITION */
 
-    @media (max-width: 767px) {
-        .projects-banner-content {
-            padding-top: 90px;
-        }
-    }
+/* ==========================================
+   GALLERY SECTION
+========================================== */
 
-    /* FULL WIDTH GALLERY */
+.projects-gallery-section {
+    width: 100%;
+    padding: 28px 32px;
+    background: #fff;
+}
+
+.projects-collage {
+    width: 100%;
+    columns: 3;
+    column-gap: 16px;
+}
+
+
+/* ==========================================
+   INDIVIDUAL IMAGE
+========================================== */
+
+.collage-item {
+    display: block;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    margin: 0 0 16px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+
+    overflow: hidden;
+}
+
+.collage-item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    transition: transform .5s ease;
+}
+
+.collage-item:hover img {
+    transform: scale(1.025);
+}
+
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 991px) {
 
     .projects-gallery-section {
-        width: 100%;
         padding: 20px;
-        background: #fff;
     }
 
     .projects-collage {
-        width: 100%;
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        grid-template-rows: repeat(2, minmax(280px, 42vh));
-        grid-template-areas:
-            "one two three three"
-            "four two five six";
-        gap: 12px;
+        columns: 2;
+        column-gap: 12px;
     }
 
-    /* IMAGE ITEMS */
+    .collage-item {
+        margin-bottom: 12px;
+    }
+
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 576px) {
+
+    .projects-gallery-section {
+        padding: 12px;
+    }
+
+    .projects-collage {
+        columns: 2;
+        column-gap: 8px;
+    }
 
     .collage-item {
-        display: block;
-        position: relative;
-        width: 100%;
-        height: 100%;
-        min-width: 0;
-        min-height: 0;
-        padding: 0;
-        border: 0;
-        overflow: hidden;
-        cursor: pointer;
-        background: #eee9e3;
-        border-radius: 3px;
+        margin-bottom: 8px;
     }
 
     .collage-item img {
-        display: block;
         width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center;
-        transition: transform 0.6s ease;
+        height: auto;
     }
 
-    .collage-item:hover img {
-        transform: scale(1.04);
-    }
-
-    .collage-item:nth-child(1) { grid-area: one; }
-    .collage-item:nth-child(2) { grid-area: two; }
-    .collage-item:nth-child(3) { grid-area: three; }
-    .collage-item:nth-child(4) { grid-area: four; }
-    .collage-item:nth-child(5) { grid-area: five; }
-    .collage-item:nth-child(6) { grid-area: six; }
+}
 
 
-    /* LIGHTBOX */
+/* ==========================================
+   LIGHTBOX
+========================================== */
+
+.gallery-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    padding: 60px;
+    background: rgba(0, 0, 0, .96);
+}
+
+.gallery-lightbox.active {
+    display: flex;
+}
+
+.lightbox-content {
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.lightbox-content img {
+    display: block;
+
+    max-width: 100%;
+    max-height: calc(100vh - 130px);
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+}
+
+.lightbox-counter {
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+
+/* ==========================================
+   LIGHTBOX CONTROLS
+========================================== */
+
+.lightbox-close,
+.lightbox-prev,
+.lightbox-next {
+    position: absolute;
+    z-index: 2;
+
+    border: none;
+    background: transparent;
+    color: #fff;
+
+    cursor: pointer;
+    transition: opacity .3s ease;
+}
+
+.lightbox-close:hover,
+.lightbox-prev:hover,
+.lightbox-next:hover {
+    opacity: .6;
+}
+
+.lightbox-close {
+    top: 20px;
+    right: 30px;
+    font-size: 42px;
+}
+
+.lightbox-prev,
+.lightbox-next {
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 32px;
+    padding: 15px;
+}
+
+.lightbox-prev {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+
+
+/* ==========================================
+   LIGHTBOX MOBILE
+========================================== */
+
+@media (max-width: 576px) {
 
     .gallery-lightbox {
-        position: fixed;
-        inset: 0;
-        z-index: 99999;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        background: rgba(0, 0, 0, 0.95);
-        padding: 60px;
-    }
-
-    .gallery-lightbox.active {
-        display: flex;
-    }
-
-    .lightbox-content {
-        width: 100%;
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 15px;
-    }
-
-    .lightbox-content img {
-        display: block;
-        max-width: 100%;
-        max-height: calc(100vh - 130px);
-        width: auto;
-        height: auto;
-        object-fit: contain;
-        user-select: none;
-    }
-
-    .lightbox-counter {
-        color: #fff;
-        font-size: 13px;
-        letter-spacing: 2px;
-    }
-
-    /* LIGHTBOX BUTTONS */
-
-    .lightbox-close,
-    .lightbox-prev,
-    .lightbox-next {
-        position: absolute;
-        z-index: 2;
-        border: 0;
-        color: #fff;
-        background: transparent;
-        cursor: pointer;
-        transition: opacity 0.3s ease;
-    }
-
-    .lightbox-close:hover,
-    .lightbox-prev:hover,
-    .lightbox-next:hover {
-        opacity: 0.6;
-    }
-
-    .lightbox-close {
-        top: 20px;
-        right: 30px;
-        font-size: 42px;
-    }
-
-    .lightbox-prev,
-    .lightbox-next {
-        top: 50%;
-        transform: translateY(-50%);
-        font-size: 32px;
         padding: 15px;
     }
 
     .lightbox-prev {
-        left: 20px;
+        left: 0;
     }
 
     .lightbox-next {
-        right: 20px;
+        right: 0;
     }
 
-    /* TABLET */
-
-    @media (max-width: 991px) {
-        .projects-collage {
-            grid-template-rows: repeat(2, 300px) repeat(2, 220px);
-            grid-template-areas:
-                "one two"
-                "one two"
-                "three four"
-                "five six";
-            gap: 10px;
-        }
+    .lightbox-prev,
+    .lightbox-next {
+        font-size: 24px;
+        padding: 10px;
     }
 
-    /* MOBILE */
-
-    @media (max-width: 576px) {
-        .projects-gallery-section {
-            padding: 10px;
-        }
-
-        .projects-collage {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            grid-template-rows: repeat(4, 180px);
-            grid-template-areas:
-                "one two"
-                "three two"
-                "four four"
-                "five six";
-            gap: 8px;
-        }
-
-        .gallery-lightbox {
-            padding: 15px;
-        }
-
-        .lightbox-prev {
-            left: 0;
-        }
-
-        .lightbox-next {
-            right: 0;
-        }
-
-        .lightbox-prev,
-        .lightbox-next {
-            font-size: 24px;
-            padding: 10px;
-        }
-
-        .lightbox-content img {
-            max-width: 100%;
-            max-height: 75vh;
-        }
-
-        .lightbox-close {
-            top: 10px;
-            right: 15px;
-        }
+    .lightbox-content img {
+        max-width: 100%;
+        max-height: 75vh;
     }
+
+    .lightbox-close {
+        top: 10px;
+        right: 15px;
+    }
+
+}
+
 </style>
 
 
 <script>
-    const galleryItems = document.querySelectorAll(".collage-item");
-    const lightbox = document.getElementById("galleryLightbox");
-    const lightboxImage = document.getElementById("lightboxImage");
-    const counter = document.getElementById("lightboxCounter");
 
-    const closeButton = document.querySelector(".lightbox-close");
-    const prevButton = document.querySelector(".lightbox-prev");
-    const nextButton = document.querySelector(".lightbox-next");
+const galleryItems = document.querySelectorAll(".collage-item");
 
-    const images = Array.from(galleryItems).map((item) => ({
-        src: item.querySelector("img").src,
-        alt: item.querySelector("img").alt
-    }));
+const lightbox = document.getElementById("galleryLightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const counter = document.getElementById("lightboxCounter");
 
-    let currentIndex = 0;
-    let touchStartX = 0;
+const closeButton = document.querySelector(".lightbox-close");
+const prevButton = document.querySelector(".lightbox-prev");
+const nextButton = document.querySelector(".lightbox-next");
 
-    function showImage(index) {
-        currentIndex = (index + images.length) % images.length;
+const images = Array.from(galleryItems).map((item) => {
+    const img = item.querySelector("img");
 
-        lightboxImage.src = images[currentIndex].src;
-        lightboxImage.alt = images[currentIndex].alt;
+    return {
+        src: item.dataset.full || img.src,
+        alt: img.alt
+    };
+});
 
-        counter.textContent =
-            `${currentIndex + 1} / ${images.length}`;
-    }
+let currentIndex = 0;
+let touchStartX = 0;
 
-    function openLightbox(index) {
-        showImage(index);
 
-        lightbox.classList.add("active");
-        lightbox.setAttribute("aria-hidden", "false");
+// SHOW IMAGE
 
-        document.body.style.overflow = "hidden";
-    }
+function showImage(index) {
 
-    function closeLightbox() {
-        lightbox.classList.remove("active");
-        lightbox.setAttribute("aria-hidden", "true");
+    if (!images.length) return;
 
-        document.body.style.overflow = "";
-    }
+    currentIndex = (index + images.length) % images.length;
 
-    function nextImage() {
-        showImage(currentIndex + 1);
-    }
+    lightboxImage.src = images[currentIndex].src;
+    lightboxImage.alt = images[currentIndex].alt;
 
-    function prevImage() {
-        showImage(currentIndex - 1);
-    }
+    counter.textContent = `${currentIndex + 1} / ${images.length}`;
+}
 
-    galleryItems.forEach((item, index) => {
-        item.addEventListener("click", () => openLightbox(index));
+
+// OPEN LIGHTBOX
+
+function openLightbox(index) {
+
+    showImage(index);
+
+    lightbox.classList.add("active");
+    lightbox.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+// CLOSE LIGHTBOX
+
+function closeLightbox() {
+
+    lightbox.classList.remove("active");
+    lightbox.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+}
+
+
+// NEXT IMAGE
+
+function nextImage() {
+    showImage(currentIndex + 1);
+}
+
+
+// PREVIOUS IMAGE
+
+function prevImage() {
+    showImage(currentIndex - 1);
+}
+
+
+// GALLERY CLICK
+
+galleryItems.forEach((item, index) => {
+
+    item.addEventListener("click", () => {
+        openLightbox(index);
     });
 
-    closeButton.addEventListener("click", closeLightbox);
-    nextButton.addEventListener("click", nextImage);
-    prevButton.addEventListener("click", prevImage);
+});
 
-    lightbox.addEventListener("click", (event) => {
-        if (event.target === lightbox) {
-            closeLightbox();
-        }
-    });
 
-    document.addEventListener("keydown", (event) => {
-        if (!lightbox.classList.contains("active")) return;
+// BUTTON EVENTS
 
-        if (event.key === "Escape") closeLightbox();
-        if (event.key === "ArrowRight") nextImage();
-        if (event.key === "ArrowLeft") prevImage();
-    });
+closeButton.addEventListener("click", closeLightbox);
+nextButton.addEventListener("click", nextImage);
+prevButton.addEventListener("click", prevImage);
 
-    // Mobile swipe navigation
 
-    lightbox.addEventListener("touchstart", (event) => {
-        touchStartX = event.changedTouches[0].screenX;
-    }, { passive: true });
+// CLICK OUTSIDE TO CLOSE
 
-    lightbox.addEventListener("touchend", (event) => {
-        const touchEndX = event.changedTouches[0].screenX;
-        const difference = touchEndX - touchStartX;
+lightbox.addEventListener("click", (event) => {
 
-        if (Math.abs(difference) > 50) {
-            difference < 0 ? nextImage() : prevImage();
-        }
-    }, { passive: true });
+    if (event.target === lightbox) {
+        closeLightbox();
+    }
+
+});
+
+
+// KEYBOARD CONTROLS
+
+document.addEventListener("keydown", (event) => {
+
+    if (!lightbox.classList.contains("active")) return;
+
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+
+    if (event.key === "ArrowRight") {
+        nextImage();
+    }
+
+    if (event.key === "ArrowLeft") {
+        prevImage();
+    }
+
+});
+
+
+// MOBILE SWIPE
+
+lightbox.addEventListener("touchstart", (event) => {
+
+    touchStartX = event.changedTouches[0].screenX;
+
+}, { passive: true });
+
+
+lightbox.addEventListener("touchend", (event) => {
+
+    const touchEndX = event.changedTouches[0].screenX;
+    const difference = touchEndX - touchStartX;
+
+    if (Math.abs(difference) > 50) {
+        difference < 0 ? nextImage() : prevImage();
+    }
+
+}, { passive: true });
+
 </script>

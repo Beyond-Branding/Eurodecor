@@ -13,7 +13,7 @@ const details = {
         description:
           "Synchro laminates seamlessly blend realistic wood-inspired patterns with coordinated textures, bringing depth and natural character to engineered surfaces.",
         image:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793899967/lam1.png",
+          "https://res.cloudinary.com/g81wchrp/image/upload/v1797966366/l2.png",
         bannerImage:
           "https://res.cloudinary.com/g81wchrp/image/upload/v1793896653/lam_banner.png",
       },
@@ -22,36 +22,23 @@ const details = {
         description:
           "A refined laminate range with clean, modern surface appeal. Ideal for interiors that need a sleek, sophisticated and contemporary finish.",
         image:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793899966/lam6.png",
+          "https://res.cloudinary.com/g81wchrp/image/upload/v1797966363/l1.png",
       },
       {
         name: null,
         description:
           "Pastello laminates bring soft tones and a calm visual appeal to interiors, creating subtle, elegant and sophisticated colour palettes.",
         image:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793899965/lam5.png",
+          "https://res.cloudinary.com/g81wchrp/image/upload/v1797966361/l3.png",
       },
       {
         name: null,
         description:
           "Marble laminates capture the luxurious appearance of natural stone with the practicality of laminate. Ideal for tabletops, wall panels, counters and furniture.",
         image:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793899967/lam4.png",
+          "https://res.cloudinary.com/g81wchrp/image/upload/v1797966358/l4.png",
       },
-      {
-        name: null,
-        description:
-          "Textured laminates add depth, character and tactile appeal to interiors. Designed for surfaces that should feel as rich as they look.",
-        image:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793899967/lam3.png",
-      },
-      {
-        name: null,
-        description:
-          "Versatile laminate collections combining design, practicality and everyday functionality for residential and commercial applications.",
-        image:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793899967/lam2.png",
-      },
+      
     ],
     whatHeading: "Discover the Possibilities of Decorative Laminates",
     whatDescription:
@@ -139,45 +126,28 @@ const details = {
         description:
           "Celebrate the individual grain and colour variations of natural wood veneers.",
         image:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793900290/02._Dyed_Veneer.png",
+          "https://res.cloudinary.com/g81wchrp/image/upload/v1797965982/ven1.png",
         bannerImage:
           "https://res.cloudinary.com/g81wchrp/image/upload/v1793896654/0._Veneer_Banner.png",
       },
-      {
-        name: null,
-        description:
-          "Create a calm, ordered surface with linear grain arrangements.",
-        image:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793900290/04._Metallic_Veneer.png",
-      },
-      {
-        name: null,
-        description:
-          "Introduce expressive grain movement for feature panels and furniture.",
-        image:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793900292/03._Smoked_Veneer.png",
-      },
+
       {
         name: null,
         description:
           "Explore coordinated veneer arrangements for continuous visual rhythm.",
         image:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793900292/01._Natural_Veneer.png",
+          "https://res.cloudinary.com/g81wchrp/image/upload/v1797965979/ven2.png",
       },
+     
       {
         name: null,
         description:
           "Introduce expressive grain movement for feature panels and furniture.",
         image:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793896653/06._Parquetry_Veneer.png",
+          "https://res.cloudinary.com/g81wchrp/image/upload/v1797965980/ven3.png",
       },
-      {
-        name: null,
-        description:
-          "Explore coordinated veneer arrangements for continuous visual rhythm.",
-        image:
-          "https://res.cloudinary.com/g81wchrp/image/upload/v1793896653/05._Marquetry_Veneer.png",
-      },
+      
+      
     ],
     whatHeading: "Bring Natural Wood Character to Every Surface",
     whatDescription:
@@ -250,109 +220,109 @@ const details = {
       },
     ],
   },
-  marquetry: {
-    heading: "Explore Our Range of Decorative Marquetry",
-    intro:
-      "Explore decorative wood inlay, artistic compositions and carefully arranged contrasts for distinctive interior surfaces.",
-    products: [
-      {
-        name: "GEOMETRIC INLAY",
-        description:
-          "Build a decorative composition through ordered shapes and contrasting wood tones.",
-        image: null,
-      },
-      {
-        name: "BOTANICAL PATTERNS",
-        description:
-          "Explore nature-inspired motifs expressed through carefully arranged wood inlay.",
-        image: null,
-      },
-      {
-        name: "DECORATIVE PANELS",
-        description:
-          "Introduce an artistic focal point on wall panels, doors or furniture.",
-        image: null,
-      },
-      {
-        name: "BESPOKE COMPOSITIONS",
-        description:
-          "Discuss an individual pattern, scale and wood combination for your project.",
-        image: null,
-      },
-    ],
-    whatHeading: "Express Your Vision Through Decorative Wood Inlay",
-    whatDescription:
-      "Marquetry brings artistic detail to surfaces through carefully composed pieces of wood veneer. Explore decorative motifs, contrasting grains and bespoke compositions for feature panels, furniture and doors. Each design direction considers pattern, proportion and the character of the surrounding interior.",
-    included: [
-      {
-        title: "Decorative Inlay Designs",
-        description:
-          "Explore composed wood inlay for distinctive interior surfaces.",
-      },
-      {
-        title: "Artistic Patterns",
-        description:
-          "Choose a visual direction from geometric to nature-inspired motifs.",
-      },
-      {
-        title: "Wood Combinations",
-        description:
-          "Consider contrasting tones and grains within a composition.",
-      },
-      {
-        title: "Custom Design Options",
-        description: "Discuss pattern scale and arrangement for your space.",
-      },
-      {
-        title: "Detailed Craftsmanship",
-        description:
-          "Appreciate precise alignment and considered decorative detail.",
-      },
-      {
-        title: "Bespoke Applications",
-        description:
-          "Plan decorative surfaces for panels, doors and furniture.",
-      },
-    ],
-    why: [
-      "Artistic compositions with a distinctive identity",
-      "Considered combinations of wood tone and grain",
-      "Decorative options for feature panels and furniture",
-      "Attention to pattern, scale and alignment",
-      "Guidance for bespoke surface concepts",
-    ],
-    highlights: [
-      "Decorative Inlay Designs",
-      "Artistic Patterns",
-      "Wood Combinations",
-      "Custom Design Options",
-      "Detailed Craftsmanship",
-      "Bespoke Applications",
-    ],
-    whyHeading: "Artistic Detail, Thoughtfully Composed",
-    process: [
-      {
-        title: "Consultation",
-        description:
-          "Discuss your space, design direction and intended marquetry applications.",
-      },
-      {
-        title: "Design Selection",
-        description:
-          "Explore marquetry patterns, tones and arrangements to suit your interior.",
-      },
-      {
-        title: "Material Selection",
-        description:
-          "Review the selected marquetry, finish direction and surface requirements.",
-      },
-      {
-        title: "Final Application",
-        description:
-          "Coordinate the chosen marquetry layout and finishing details with your application team.",
-      },
-    ],
-  },
+ marquetry: {
+  heading: "Explore Our Range of Decorative Marquetry",
+  intro:
+    "Explore decorative wood inlay, artistic compositions and carefully arranged contrasts for distinctive interior surfaces.",
+
+  products: [
+    {
+      name: null,
+      description:
+        "Build a decorative composition through ordered shapes and contrasting wood tones.",
+      image:
+        "https://res.cloudinary.com/g81wchrp/image/upload/v1797966498/1_2.png",
+    },
+    {
+      name: null,
+      description:
+        "Explore nature-inspired motifs expressed through carefully arranged wood inlay.",
+      image:
+        "https://res.cloudinary.com/g81wchrp/image/upload/v1797966495/2_1.png",
+    },
+    
+  ],
+
+  whatHeading: "Express Your Vision Through Decorative Wood Inlay",
+
+  whatDescription:
+    "Marquetry brings artistic detail to surfaces through carefully composed pieces of wood veneer. Explore decorative motifs, contrasting grains and bespoke compositions for feature panels, furniture and doors. Each design direction considers pattern, proportion and the character of the surrounding interior.",
+
+  included: [
+    {
+      title: "Decorative Inlay Designs",
+      description:
+        "Explore composed wood inlay for distinctive interior surfaces.",
+    },
+    {
+      title: "Artistic Patterns",
+      description:
+        "Choose a visual direction from geometric to nature-inspired motifs.",
+    },
+    {
+      title: "Wood Combinations",
+      description:
+        "Consider contrasting tones and grains within a composition.",
+    },
+    {
+      title: "Custom Design Options",
+      description:
+        "Discuss pattern scale and arrangement for your space.",
+    },
+    {
+      title: "Detailed Craftsmanship",
+      description:
+        "Appreciate precise alignment and considered decorative detail.",
+    },
+    {
+      title: "Bespoke Applications",
+      description:
+        "Plan decorative surfaces for panels, doors and furniture.",
+    },
+  ],
+
+  why: [
+    "Artistic compositions with a distinctive identity",
+    "Considered combinations of wood tone and grain",
+    "Decorative options for feature panels and furniture",
+    "Attention to pattern, scale and alignment",
+    "Guidance for bespoke surface concepts",
+  ],
+
+  highlights: [
+    "Decorative Inlay Designs",
+    "Artistic Patterns",
+    "Wood Combinations",
+    "Custom Design Options",
+    "Detailed Craftsmanship",
+    "Bespoke Applications",
+  ],
+
+  whyHeading: "Artistic Detail, Thoughtfully Composed",
+
+  process: [
+    {
+      title: "Consultation",
+      description:
+        "Discuss your space, design direction and intended marquetry applications.",
+    },
+    {
+      title: "Design Selection",
+      description:
+        "Explore marquetry patterns, tones and arrangements to suit your interior.",
+    },
+    {
+      title: "Material Selection",
+      description:
+        "Review the selected marquetry, finish direction and surface requirements.",
+    },
+    {
+      title: "Final Application",
+      description:
+        "Coordinate the chosen marquetry layout and finishing details with your application team.",
+    },
+  ],
+},
   parquetry: {
     heading: "Explore Our Range of Patterned Parquetry",
     intro:
