@@ -1,7 +1,7 @@
 const services = [
   {
     slug: "laminates",
-    title: "",
+    title: "Laminates",
     image:
       "https://res.cloudinary.com/g81wchrp/image/upload/v1793705442/laminate.png",
     bannerImage: "https://res.cloudinary.com/g81wchrp/image/upload/v1797504288/4l.png",
@@ -9,7 +9,7 @@ const services = [
   },
   {
     slug: "veneers",
-    title: "",
+    title: "Veneers",
     image:
       "https://res.cloudinary.com/g81wchrp/image/upload/v1794988683/veneer_2.png",
     bannerImage: "https://res.cloudinary.com/g81wchrp/image/upload/v1797504290/2l.png",
@@ -17,9 +17,10 @@ const services = [
   },
   {
     slug: "marquetry",
-    title: "",
+    title: "Marquetry",
     image:
-      "https://res.cloudinary.com/g81wchrp/image/upload/v1798011384/MarquetryBanner.png",
+      "https://res.cloudinary.com/g81wchrp/image/upload/v1793705179/marquetry.png",
+      bannerImage: "https://res.cloudinary.com/g81wchrp/image/upload/v1798011384/MarquetryBanner.png",
     tags: ["Artistry", "Craftsmanship"],
   },
   {

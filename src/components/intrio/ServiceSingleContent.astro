@@ -4,17 +4,16 @@ import collections from '../../data/collections.js';
 import CollectionRange from './CollectionRange.astro';
 
 interface Props {
-  collection: (typeof collections)[number]
+  collection: (typeof collections)[number];
 }
 
 const { collection } = Astro.props;
-
-if (!collection || !collections.some(item => item.slug === collection.slug)) {
-  throw new Error('ServiceSingleContent requires a valid collection from its route.');
-}
 ---
 
-<!-- HERO BANNER -->
+<!-- =================================
+     HERO BANNER
+================================= -->
+
 <section class="collection-hero">
 
   <img
@@ -26,18 +25,24 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
   <div class="collection-breadcrumb">
     <ul class="crumb">
       <li><a href="/">Home</a></li>
+      <li><a href="/services">Products</a></li>
       <li class="active">{collection.title}</li>
     </ul>
   </div>
 
 </section>
 
+<!-- COLLECTION RANGE -->
 <CollectionRange collection={collection} />
 
-<!-- WHAT WE DO -->
+<!-- =================================
+     WHAT WE DO
+================================= -->
+
 <section class="what-we-do">
   <div class="container">
     <div class="what-we-do-content">
+
       <div class="subtitle wow fadeInUp" data-wow-delay=".2s">
         What We Do
       </div>
@@ -49,56 +54,28 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
       <p class="wow fadeInUp" data-wow-delay=".6s">
         {collection.whatDescription}
       </p>
+
     </div>
   </div>
 </section>
 
-<style>
-  .what-we-do {
-    padding: 100px 20px;
-  }
+<!-- =================================
+     WHAT'S INCLUDED
+================================= -->
 
-  .what-we-do-content {
-    max-width: 850px;
-    margin: 0 auto;
-    text-align: center;
-  }
-
-  .what-we-do-content .subtitle {
-    margin-bottom: 18px;
-  }
-
-  .what-we-do-content h2 {
-    max-width: 750px;
-    margin: 0 auto 24px;
-    line-height: 1.2;
-  }
-
-  .what-we-do-content p {
-    max-width: 680px;
-    margin: 0 auto;
-    line-height: 1.8;
-    opacity: 0.8;
-  }
-
-  @media (max-width: 767px) {
-    .what-we-do {
-      padding: 65px 15px;
-    }
-  }
-</style>
-
-<!-- WHAT'S INCLUDED -->
 <section class="bg-light">
   <div class="container">
     <div class="row g-4">
+
       {collection.included.map((item, index) => (
         <div
           class="col-lg-4 col-md-6 wow fadeInUp"
           data-wow-delay={`${index * 0.2}s`}
         >
           <div class="bg-color-op-1 rounded-1 p-40 h-100 relative overflow-hidden">
+
             <div class="d-flex justify-content-between align-items-center mb-4">
+
               <div class="w-70px h-70px rounded-1 bg-dark text-light fs-32 text-center pt-3">
                 <i class:list={[
                   "fa-solid",
@@ -116,23 +93,30 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
               <span class="fs-14 text-dark fw-600">
                 {String(index + 1).padStart(2, "0")}
               </span>
+
             </div>
 
             <h3 class="fs-24">{item.title}</h3>
             <p class="mb-0">{item.description}</p>
+
           </div>
         </div>
       ))}
+
     </div>
   </div>
 </section>
 
-<!-- OUR PROCESS -->
-<section class="bg-dark-1 text-light">
+<!-- =================================
+     OUR PROCESS
+================================= -->
+
+<section class="bg-dark-1 text-light our-process">
   <div class="container">
 
     <div class="row g-4 justify-content-center">
       <div class="col-12 text-center">
+
         <div class="subtitle wow fadeInUp" data-wow-delay=".0s">
           Our Process
         </div>
@@ -140,39 +124,44 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
         <h2 class="wow fadeInUp process-title" data-wow-delay=".2s">
           {`From Inspiration to ${collection.title} Application`}
         </h2>
+
       </div>
     </div>
 
-    <div class="row justify-content-center">
+    <div class="row justify-content-center process-steps">
 
-      <div class="col-6 col-md-3 de-step wow fadeInRight" data-wow-delay=".4s">
+      <div class="col-12 col-md-3 de-step wow fadeInRight" data-wow-delay=".4s">
         <div class="step-icon mb-3">
           <i class="fas fa-comments fs-40 id-color"></i>
         </div>
-        <h2 class="hs-4">{collection.process[0].title}</h2>
+
+        <h4 class="fw-bold">{collection.process[0].title}</h4>
         <p>{collection.process[0].description}</p>
       </div>
 
-      <div class="col-6 col-md-3 de-step wow fadeInRight" data-wow-delay=".6s">
+      <div class="col-12 col-md-3 de-step wow fadeInRight" data-wow-delay=".6s">
         <div class="step-icon mb-3">
           <i class="fas fa-palette fs-40 id-color"></i>
         </div>
+
         <h4 class="fw-bold">{collection.process[1].title}</h4>
         <p>{collection.process[1].description}</p>
       </div>
 
-      <div class="col-6 col-md-3 de-step wow fadeInRight" data-wow-delay=".8s">
+      <div class="col-12 col-md-3 de-step wow fadeInRight" data-wow-delay=".8s">
         <div class="step-icon mb-3">
           <i class="fas fa-couch fs-40 id-color"></i>
         </div>
+
         <h4 class="fw-bold">{collection.process[2].title}</h4>
         <p>{collection.process[2].description}</p>
       </div>
 
-      <div class="col-6 col-md-3 de-step wow fadeInRight" data-wow-delay="1s">
+      <div class="col-12 col-md-3 de-step wow fadeInRight" data-wow-delay="1s">
         <div class="step-icon mb-3">
           <i class="fas fa-home fs-40 id-color"></i>
         </div>
+
         <h4 class="fw-bold">{collection.process[3].title}</h4>
         <p>{collection.process[3].description}</p>
       </div>
@@ -181,7 +170,10 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
   </div>
 </section>
 
-<!-- WHY CHOOSE US -->
+<!-- =================================
+     WHY CHOOSE US
+================================= -->
+
 <section>
   <div class="container">
     <div class="row g-4 gx-5 align-items-center">
@@ -196,16 +188,21 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
       </div>
 
       <div class="col-lg-6">
-        <div class="subtitle wow fadeInUp" data-wow-delay=".2s">Why Choose Us</div>
-        <h2 class="wow fadeInUp" data-wow-delay=".4s">{collection.whyHeading}</h2>
+
+        <div class="subtitle wow fadeInUp" data-wow-delay=".2s">
+          Why Choose Us
+        </div>
+
+        <h2 class="wow fadeInUp" data-wow-delay=".4s">
+          {collection.whyHeading}
+        </h2>
 
         <ul class="ul-check wow fadeInUp" data-wow-delay=".6s">
-          <li>{collection.why[0]}</li>
-          <li>{collection.why[1]}</li>
-          <li>{collection.why[2]}</li>
-          <li>{collection.why[3]}</li>
-          <li>{collection.why[4]}</li>
+          {collection.why.map((item) => (
+            <li>{item}</li>
+          ))}
         </ul>
+
       </div>
 
     </div>
@@ -215,7 +212,7 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
 <style>
 
 /* =================================
-   PRODUCT HERO BANNER
+   COLLECTION HERO - DESKTOP
 ================================= */
 
 .collection-hero {
@@ -239,7 +236,9 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
   object-position: center;
 }
 
-/* BREADCRUMB */
+/* =================================
+   BREADCRUMB - DESKTOP
+================================= */
 
 .collection-breadcrumb {
   position: absolute;
@@ -253,6 +252,7 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
 .collection-breadcrumb .crumb {
   display: flex !important;
   align-items: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -277,11 +277,187 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
 .collection-breadcrumb .crumb a:hover {
   color: #c9a987 !important;
 }
-@media (max-width: 767px) {
+
+.collection-breadcrumb .crumb li.active {
+  color: #ffffff;
+}
+
+/* =================================
+   WHAT WE DO
+================================= */
+
+.what-we-do {
+  padding: 100px 20px;
+}
+
+.what-we-do-content {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.what-we-do-content .subtitle {
+  margin-bottom: 18px;
+}
+
+.what-we-do-content h2 {
+  max-width: 750px;
+  margin: 0 auto 24px;
+  line-height: 1.2;
+}
+
+.what-we-do-content p {
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.8;
+  opacity: 0.8;
+}
+
+/* =================================
+   WHY CHOOSE US IMAGE
+================================= */
+
+.collection-why-image {
+  display: block;
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* =================================
+   OUR PROCESS
+================================= */
+
+.process-title {
+  margin-bottom: 25px;
+}
+
+.process-steps {
+  display: flex;
+}
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 991px) {
+
   .collection-breadcrumb {
+    left: 40px;
+    bottom: 22px;
+  }
+
+  .collection-breadcrumb .crumb li,
+  .collection-breadcrumb .crumb a {
+    font-size: 16px;
+  }
+
+}
+
+/* =================================
+   MOBILE HERO BANNER
+================================= */
+
+@media (max-width: 767px) {
+
+  .collection-hero {
+    position: relative;
+    width: 100%;
+    height: 230px !important;
+    min-height: 230px !important;
+    padding: 0 !important;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .collection-hero-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none;
+    display: block;
+    object-fit: cover !important;
+    object-position: center center;
+  }
+
+  .collection-breadcrumb {
+    position: absolute;
     left: 20px;
+    right: 12px;
+    bottom: 18px;
+    z-index: 20;
+    line-height: 1.4;
+  }
+
+  .collection-breadcrumb .crumb {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .collection-breadcrumb .crumb li,
+  .collection-breadcrumb .crumb a {
+    font-size: 13px !important;
+  }
+
+  /* WHAT WE DO */
+
+  .what-we-do {
+    padding: 65px 15px;
+  }
+
+  /* OUR PROCESS */
+
+  .process-steps {
+    flex-direction: column;
+  }
+
+  .process-steps > .de-step {
+    width: 100%;
+    max-width: 100%;
+    flex: 0 0 100%;
+  }
+
+  /* WHY CHOOSE US */
+
+  .collection-why-image {
+    max-height: 380px;
+  }
+
+}
+
+/* =================================
+   SMALL MOBILE
+================================= */
+
+@media (max-width: 380px) {
+
+  .collection-hero {
+    height: 210px !important;
+    min-height: 210px !important;
+  }
+
+  .collection-breadcrumb {
+    left: 15px;
+    right: 10px;
     bottom: 15px;
   }
+
+  .collection-breadcrumb .crumb {
+    gap: 5px;
+  }
+
+  .collection-breadcrumb .crumb li,
+  .collection-breadcrumb .crumb a {
+    font-size: 12px !important;
+  }
+
 }
 
 </style>

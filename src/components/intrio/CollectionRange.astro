@@ -15,63 +15,110 @@ const { collection } = Astro.props;
 
       <div class="catalogue-grid">
 
-        {collection.slug !== 'laminates' && <>
-          <div class="catalogue-item">
-            <div class="catalogue-name">EURO Veneer</div>
-            <a href="/catalouges/EURO Veneer Folder 2026 Interactive.pdf" download class="catalogue-link">
-              <i class="fa-solid fa-download"></i> Download PDF
-            </a>
-          </div>
-
+        <!-- MARQUETRY PAGE: ONLY EURO MARQUETRY -->
+        {collection.slug === 'marquetry' ? (
           <div class="catalogue-item">
             <div class="catalogue-name">EURO Marquetry</div>
-            <span class="catalogue-coming">Coming Soon</span>
-          </div>
-        </>}
-
-        {collection.slug !== 'veneers' && <>
-          <div class="catalogue-item">
-            <div class="catalogue-name">ZERO by Euro</div>
-            <a href="/catalouges/Zero by EURO Interactive.pdf" download class="catalogue-link">
+            <a
+              href="/catalouges/EURO Marquetry.pdf"
+              download
+              class="catalogue-link"
+            >
               <i class="fa-solid fa-download"></i> Download PDF
             </a>
           </div>
+        ) : (
+          <>
 
-          <div class="catalogue-item">
-            <div class="catalogue-name">EURO Mica</div>
-            <a href="/catalouges/EURO Mica Interactive.pdf" download class="catalogue-link">
-              <i class="fa-solid fa-download"></i> Download PDF
-            </a>
-          </div>
+            <!-- EURO VENEER -->
+            {collection.slug !== 'laminates' && (
+              <div class="catalogue-item">
+                <div class="catalogue-name">EURO Veneer</div>
+                <a
+                  href="/catalouges/EURO Veneer Folder 2026 Interactive.pdf"
+                  download
+                  class="catalogue-link"
+                >
+                  <i class="fa-solid fa-download"></i> Download PDF
+                </a>
+              </div>
+            )}
 
-          <div class="catalogue-item">
-            <div class="catalogue-name">NEXO by Euro</div>
-            <a href="/catalouges/Nexo Folder 2026.pdf" download class="catalogue-link">
-              <i class="fa-solid fa-download"></i> Download PDF
-            </a>
-          </div>
+            <!-- OTHER CATALOGUES -->
+            {collection.slug !== 'veneers' && (
+              <>
 
-          <div class="catalogue-item">
-            <div class="catalogue-name">ESS</div>
-            <a href="/catalouges/ESS Folder 2026 Interactive PDF.pdf" download class="catalogue-link">
-              <i class="fa-solid fa-download"></i> Download PDF
-            </a>
-          </div>
+                <div class="catalogue-item">
+                  <div class="catalogue-name">ZERO by Euro</div>
+                  <a
+                    href="/catalouges/Zero by EURO Interactive.pdf"
+                    download
+                    class="catalogue-link"
+                  >
+                    <i class="fa-solid fa-download"></i> Download PDF
+                  </a>
+                </div>
 
-          <div class="catalogue-item">
-            <div class="catalogue-name">PRO Plus</div>
-            <a href="/catalouges/Pro Plus 2026 Interactive.pdf" download class="catalogue-link">
-              <i class="fa-solid fa-download"></i> Download PDF
-            </a>
-          </div>
+                <div class="catalogue-item">
+                  <div class="catalogue-name">EURO Mica</div>
+                  <a
+                    href="/catalouges/EURO Mica Interactive.pdf"
+                    download
+                    class="catalogue-link"
+                  >
+                    <i class="fa-solid fa-download"></i> Download PDF
+                  </a>
+                </div>
 
-          <div class="catalogue-item">
-            <div class="catalogue-name">EURO Diet</div>
-            <a href="/catalouges/EURO Diet Folder.pdf" download class="catalogue-link">
-              <i class="fa-solid fa-download"></i> Download PDF
-            </a>
-          </div>
-        </>}
+                <div class="catalogue-item">
+                  <div class="catalogue-name">NEXO by Euro</div>
+                  <a
+                    href="/catalouges/Nexo Folder 2026.pdf"
+                    download
+                    class="catalogue-link"
+                  >
+                    <i class="fa-solid fa-download"></i> Download PDF
+                  </a>
+                </div>
+
+                <div class="catalogue-item">
+                  <div class="catalogue-name">ESS</div>
+                  <a
+                    href="/catalouges/ESS Folder 2026 Interactive PDF.pdf"
+                    download
+                    class="catalogue-link"
+                  >
+                    <i class="fa-solid fa-download"></i> Download PDF
+                  </a>
+                </div>
+
+                <div class="catalogue-item">
+                  <div class="catalogue-name">PRO Plus</div>
+                  <a
+                    href="/catalouges/Pro Plus 2026 Interactive.pdf"
+                    download
+                    class="catalogue-link"
+                  >
+                    <i class="fa-solid fa-download"></i> Download PDF
+                  </a>
+                </div>
+
+                <div class="catalogue-item">
+                  <div class="catalogue-name">EURO Diet</div>
+                  <a
+                    href="/catalouges/EURO Diet Folder.pdf"
+                    download
+                    class="catalogue-link"
+                  >
+                    <i class="fa-solid fa-download"></i> Download PDF
+                  </a>
+                </div>
+
+              </>
+            )}
+
+          </>
+        )}
 
       </div>
     </div>
@@ -307,7 +354,7 @@ const { collection } = Astro.props;
 }
 
 /* =================================
-   PRODUCT IMAGES - NO OVERLAY
+   PRODUCT IMAGES
 ================================= */
 
 .collection-image-wrap {
