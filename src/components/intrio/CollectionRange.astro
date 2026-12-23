@@ -21,7 +21,8 @@ const { collection } = Astro.props;
             <div class="catalogue-name">EURO Marquetry</div>
             <a
               href="https://res.cloudinary.com/g81wchrp/image/upload/v1798027341/EURO_1Marquetry.pdf"
-              download
+              target="_blank"
+              rel="noopener noreferrer"
               class="catalogue-link"
             >
               <i class="fa-solid fa-download"></i> Download PDF
@@ -37,6 +38,21 @@ const { collection } = Astro.props;
                 <a
                   href="/catalouges/EURO Veneer Folder 2026 Interactive.pdf"
                   download
+                  class="catalogue-link"
+                >
+                  <i class="fa-solid fa-download"></i> Download PDF
+                </a>
+              </div>
+            )}
+
+            <!-- EURO MARQUETRY: ALSO ON VENEERS PAGE -->
+            {collection.slug === 'veneers' && (
+              <div class="catalogue-item">
+                <div class="catalogue-name">EURO Marquetry</div>
+                <a
+                  href="https://res.cloudinary.com/g81wchrp/image/upload/v1798027341/EURO_1Marquetry.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="catalogue-link"
                 >
                   <i class="fa-solid fa-download"></i> Download PDF
