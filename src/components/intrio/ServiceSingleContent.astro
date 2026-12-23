@@ -243,64 +243,45 @@ if (!collection || !collections.some(item => item.slug === collection.slug)) {
 
 .collection-breadcrumb {
   position: absolute;
-  left: 12px;
+  left: 200px;
   bottom: 28px;
-  z-index: 5;
+  z-index: 10;
   line-height: 1.5;
+  display: block !important;
 }
 
 .collection-breadcrumb .crumb {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
   margin: 0;
+  padding: 0;
+  list-style: none;
   font-size: 19px;
 }
 
 .collection-breadcrumb .crumb li,
 .collection-breadcrumb .crumb a {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
   font-size: 19px;
 }
 
-/* WHY CHOOSE US IMAGE */
-
-.collection-why-image {
-  width: 100%;
-  aspect-ratio: 2000 / 1271;
-  object-fit: cover;
+.collection-breadcrumb .crumb a {
+  color: #ffffff !important;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-/* PROCESS ICONS */
-
-.de-step .step-icon i {
-  color: #c9a987;
+.collection-breadcrumb .crumb a:hover {
+  color: #c9a987 !important;
 }
-
-.included-heading h2 {
-  margin: 0;
-  white-space: nowrap;
-}
-
-/* TABLET */
-
-@media (max-width: 991px) {
-  .included-heading h2 {
-    white-space: normal;
-  }
-}
-
-/* MOBILE */
-
 @media (max-width: 767px) {
-
   .collection-breadcrumb {
-    left: 12px;
+    left: 20px;
     bottom: 15px;
   }
-
-  .collection-breadcrumb .crumb,
-  .collection-breadcrumb .crumb li,
-  .collection-breadcrumb .crumb a {
-    font-size: 14px;
-  }
-
 }
 
 </style>

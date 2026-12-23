@@ -17,9 +17,9 @@ const services = [
   },
   {
     slug: "marquetry",
-    title: "MARQUETRY",
+    title: "",
     image:
-      "https://res.cloudinary.com/g81wchrp/image/upload/v1793705179/marquetry.png",
+      "https://res.cloudinary.com/g81wchrp/image/upload/v1798011384/MarquetryBanner.png",
     tags: ["Artistry", "Craftsmanship"],
   },
   {
