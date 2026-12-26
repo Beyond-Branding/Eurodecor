@@ -8,7 +8,8 @@
     const preloader = 'on'; // on > enable preloader, off > disable preloader
     const headerAutoshow = "on"; // on > enable fixed header, off > disable fixed header
     const topbar = "on"; // on > enable fixed header, off > disable fixed header
-    const smoothscroll = "on" // on > enable smooth scroll, off > disable smooth scroll
+    // Catalogue pages scroll inside #catalogue-scroll; window-level Lenis would block wheel scrolling there.
+    const smoothscroll = document.body.classList.contains("catalogue-page") ? "off" : "on" // on > enable smooth scroll, off > disable smooth scroll
     const btnHideWidth = "600"; // hide button on header when screen width is lower than or equal to this value (px)
     /* predefined vars begin */
     const instances = [];
